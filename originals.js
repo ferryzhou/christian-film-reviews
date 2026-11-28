@@ -186,6 +186,11 @@ const ORIGINALS = {
     title: "倒在距离终点多远的地方",
     style: "文学随笔式",
     date: "2026-11-22"
+  },
+  "xitai": {
+    title: "没改就对了",
+    style: "文学随笔式",
+    date: "2026-11-27"
   }
 };
 
