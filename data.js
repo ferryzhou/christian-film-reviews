@@ -211,6 +211,17 @@ const FILMS = [
     ]
   },
   {
+    id: "beican-shijie-2026",
+    title: "悲惨世界",
+    titleEn: "Les Misérables",
+    year: 2026,
+    director: "弗雷德·卡瓦耶",
+    country: "法国",
+    genre: "剧情 / 历史",
+    summary: "一块面包换来十九年苦役，出狱后的冉·阿让在米里哀主教一对银烛台的宽恕里重拾良知，却在逃亡与守护养女珂赛特的半生中，与童年同样出身贫困、执迷于银怀表与律法的警长沙威展开跨越十余年的灵魂对峙。",
+    reviews: []
+  },
+  {
     id: "tangshan-dizhen",
     title: "唐山大地震",
     titleEn: "Aftershock",

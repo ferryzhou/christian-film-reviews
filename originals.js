@@ -143,6 +143,11 @@ const ORIGINALS = {
     title: "没改就对了",
     style: "文学随笔式",
     date: "2026-11-27"
+  },
+  "beican-shijie-2026": {
+    title: "只要世间尚有愚昧与痛苦",
+    style: "文学随笔式",
+    date: "2026-12-13"
   }
 };
 
