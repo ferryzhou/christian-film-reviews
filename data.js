@@ -15,7 +15,7 @@ const AUTHORS = [
       { title: "牛人看电影·齐宏伟篇", publisher: "华夏出版社", year: 2018, count: 35 },
       { title: "寻找感动力：跟齐宏伟一起看电影", publisher: "", year: 2020, count: 25 }
     ],
-    source: "https://book.douban.com/subject/10521792/"
+    source: "https://book.douban.com/subject/30199899/"
   },
   {
     id: "shihengtan",
@@ -39,7 +39,8 @@ const AUTHORS = [
     field: "信仰与影视",
     bio: "大学教师，曾任《南方人物周刊》\"电光倒影\"专栏作家。其影评\"睿智犀利又充满激情\"，从信仰与人生角度俯瞰几十部经典影片，在罪与恩典、偶像与主权的张力中解读电影。文集附录列有 220 部与信仰有关的电影推荐。",
     works: [
-      { title: "天堂沉默了半小时：影视中的信仰与人生", publisher: "江西人民出版社", year: 2008, count: 30 }
+      { title: "天堂沉默了半小时：影视中的信仰与人生", publisher: "江西人民出版社", year: 2008, count: 30 },
+      { title: "我有平安如江河", publisher: "江西人民出版社", year: 2009, count: 0 }
     ],
     source: "https://book.douban.com/subject/3009030/"
   },
@@ -93,7 +94,7 @@ const AUTHORS = [
   }
 ];
 
-// 精选电影（每部附 motif 用于生成 SVG 插画；summary 为本站自撰概括）
+// 收录电影（summary 为本站自撰概括）
 const FILMS = [
   {
     id: "haishang-piano",
@@ -105,7 +106,7 @@ const FILMS = [
     genre: "剧情 / 音乐",
     summary: "弃婴\"1900\"一生未下过远洋客轮，以天赋琴艺惊艳世人，最终选择与船同沉。本片追问：当一个人拒绝踏入\"无限\"的世界，是怯懦，还是另一种忠诚？齐宏伟借\"1900 为何不下船\"切入，谈人在有限中的安顿；刘小枫在《拯救与逍遥》的语境中，将\"诗人之死\"读作信仰危机。",
     reviews: [
-      { authorId: "qihongwei", work: "《寻找感动力：跟齐宏伟一起看电影》", section: "1900 为什么就是不愿下船", source: "https://book.douban.com/subject/10521792/" },
+      { authorId: "qihongwei", work: "《寻找感动力：跟齐宏伟一起看电影》", section: "1900 为什么就是不愿下船", source: "https://book.douban.com/subject/35374364/" },
       { authorId: "liuxiaofeng", work: "《拯救与逍遥》（相关讨论）", section: "", source: "https://book.douban.com/subject/2213463/" },
       {
         authorId: "shihengtan",
@@ -159,7 +160,7 @@ const FILMS = [
     genre: "科幻 / 悬疑",
     summary: "造梦师潜入他人梦境植入念头，现实与梦的边界随一只旋转的陀螺摇晃。齐宏伟问：\"思想是能传染的病毒吗？\"石衡潭则把\"反认他乡是故乡\"读作对永恒家乡的乡愁。",
     reviews: [
-      { authorId: "qihongwei", work: "《牛人看电影·齐宏伟篇》", section: "", source: "https://book.douban.com/subject/10521792/" },
+      { authorId: "qihongwei", work: "《牛人看电影·齐宏伟篇》", section: "", source: "https://book.douban.com/subject/30199899/" },
       { authorId: "shihengtan", work: "《光影中的信望爱》第五辑 诱惑与希望", section: "反认他乡是故乡", source: "https://chs.ebaomonthly.com/ebao/readebao.php?a=20110202", excerpt: "人类的创造不能令自己满足，神的创造才会让我们得到安宁。第三，封闭的两人世界是另一种形式的巴別塔，会把人带向窒息与灭亡。人类的第一个巴別塔是许多人为了他们自己的荣耀而共同建造的，神变乱了他们的语言，使他们功败垂成。后来的巴別塔大多是各个个体或两三个个体建造的，目的也是想摆脫神，自给自足，但同样无不以失败告终。在此，我们当得的教训是：人类的领导力，想像力与制造力等等都是有限的，如果妄图在这些方面与神试比高，必然会落得惨败。" }
     ]
   },
@@ -180,7 +181,7 @@ const FILMS = [
         source: "http://m.toutiao.com/group/6238977928777154818/",
         excerpt: "几年前，我刚看沃卓斯基兄弟的《骇客帝国》三部曲，只觉它是一个揉合了东方奥秘思想的宇宙论。却没察觉它是古老的诺斯替主义的一个高科技版本。诺斯替主义是公元二、三世纪出现的一种宗教，受东方哲学和基督信仰的双重影响。它的根本思想就是一种极端的二元论……今天所谓的\"现代性\"，其实很大程度上是古代诺斯替主义的复兴。《骇客》电影系列，其实是对圣经《创世记》的一次雄心勃勃的改写。"
       },
-      { authorId: "liuxiaofeng", work: "拯救与逍遥（学界讨论）", section: "", source: "https://book.douban.com/subject/2213463/" }
+      { authorId: "liuxiaofeng", work: "《拯救与逍遥》（学界讨论）", section: "", source: "https://book.douban.com/subject/2213463/" }
     ]
   },
   {
@@ -193,7 +194,7 @@ const FILMS = [
     genre: "剧情 / 武侠",
     summary: "叶问的武林，是\"念念不忘，必有回响\"的执念，也是\"见自己、见天地、见众生\"的修行。齐宏伟追问这\"回响\"最终落向何处；石衡潭借此谈\"何以见自己见众生\"。",
     reviews: [
-      { authorId: "qihongwei", work: "《牛人看电影·齐宏伟篇》", section: "", source: "https://book.douban.com/subject/10521792/" },
+      { authorId: "qihongwei", work: "《牛人看电影·齐宏伟篇》", section: "", source: "https://book.douban.com/subject/30199899/" },
       { authorId: "shihengtan", work: "《光影中的信望爱》第五辑 诱惑与希望", section: "何以见自己见众生", source: "https://chs.ebaomonthly.com/ebao/readebao.php?a=20140201", excerpt: "关於功夫，叶问说：“功夫，两个字，一橫一豎。错的，倒下；对的，站着。”其实，这一橫一豎应该是一个字，就是十，就是十字架。错的，钉人；对的，被钉並且三天后复活。这才是完成了真正的功夫—十字架上的救恩。让错的能夠改错，让倒下的可以起来，让犯罪的可以除去罪。“祂诚然担当我们的忧患，背负我们的痛苦；我们卻以为祂受责罚，被神击打苦待了。那知祂为我们的过犯受害，为我们的罪孽压伤；因祂受的刑罚我们得平安；因祂受的鞭伤我们得医治。”（以赛亚书53:4-5）" }
     ]
   },
@@ -258,7 +259,7 @@ const FILMS = [
     summary: "威廉·威伯福斯以一生推动英国废除奴隶贸易，靠的不是革命，而是信念与议会里的持久争战。王书亚读出\"少一个奴隶，多一个弟兄\"；齐宏伟则谈\"以信念改变世界\"。",
     reviews: [
       { authorId: "wangshuya", work: "《天堂沉默了半小时》第三辑 爱", section: "少一个奴隶，多一个弟兄", source: "https://book.douban.com/subject/3009030/" },
-      { authorId: "qihongwei", work: "《牛人看电影·齐宏伟篇》", section: "以信念改变世界", source: "https://book.douban.com/subject/10521792/" },
+      { authorId: "qihongwei", work: "《牛人看电影·齐宏伟篇》", section: "以信念改变世界", source: "https://book.douban.com/subject/30199899/" },
       {
         authorId: "christiantimes",
         work: "基督时报 · 悦影评",
@@ -502,7 +503,7 @@ const FILMS = [
         authorId: "shihengtan",
         work: "翼报 · 艺文走廊",
         section: "爱是永不止息",
-        source: "http://chs.ebaomonthly.com/ebao/printebao.php?a=20091006",
+        source: "https://chs.ebaomonthly.com/ebao/printebao.php?a=20091006",
         excerpt: "雨桐是一个被遗棄的孤儿，幸运的是，她被善良的修女曾嬤嬤抱养带大，並且有了令人羡慕的生活与事业。多少年来，她一直把嬤嬤当作了自己的母亲，而怨恨那两个遗棄了自己的人。可是，生活並非总是依照人的意愿走，甚至常常跟人对着干。嬤嬤的突然去世与她所留下的两张旧车票都给她提出了一个迫切的任务：寻根，寻找自己的生身父母。"
       }
     ]
@@ -675,7 +676,7 @@ const FILMS = [
         authorId: "christiantimes",
         work: "基督时报 · 福音影评",
         section: "要用一生对抗虚荣",
-        source: "https://chinachristiantimes.com/news/40239/",
+        source: "https://www.chinachristiantimes.com/news/40239/",
         excerpt: "律师的职责本来是伸张正义，为无罪的伸冤辩屈，凯文却发现自己所作的辩护纯粹是为了金钱、名誉和众人的喝彩。只要可以满足自己的虚荣，至于案情真相如何，委托人究竟有罪无罪，倒成为无关紧要，甚至可以成为任意颠倒的了。当凯文看清魔鬼的身份，将一切责任推卸到魔鬼身上的时候，魔鬼却提醒他说：\"我并不是一个操纵者，我没有让事情发生。不要忘了，做出选择的是你自己。\""
       }
     ]
@@ -2071,7 +2072,7 @@ const FILMS = [
   {
     id: "jiaru-zuiai-nideren",
     title: "假如，我是这世上最爱你的人",
-    titleEn: "",
+    titleEn: "Till Love Do Us Apart",
     year: 2024,
     director: "刘奋斗",
     country: "中国",
@@ -2242,9 +2243,9 @@ const FILMS = [
   {
     id: "saohei-juebu-fangqi",
     title: "扫黑·决不放弃",
-    titleEn: "",
+    titleEn: "Walk The Line",
     year: 2024,
-    director: "",
+    director: "五百",
     country: "中国",
     genre: "剧情 / 犯罪",
     summary: "扫黑干警顶住重重压力深挖保护伞，不忘初心。絮语转问服事者——失丧的灵魂与富裕的生活谁更重要？上帝与金钱，谁才是我们的主？",
@@ -2590,7 +2591,7 @@ const FILMS = [
     year: 2023,
     director: "大鹏",
     country: "中国",
-    genre: "喜剧/剧情",
+    genre: "喜剧 / 剧情",
     summary: "为证明去世彩票店主的清白，魏平安踏上辟谣之路。李纯由这场“逆行”想到历代为真理逆流而上的人——耶稣与改教者们，正是最早的“逆行者”。",
     reviews: [
       {
@@ -2609,7 +2610,7 @@ const FILMS = [
     year: 2023,
     director: "崔睿 / 刘翔",
     country: "中国",
-    genre: "悬疑/犯罪",
+    genre: "悬疑 / 犯罪",
     summary: "妻子在潜水时离奇消失，再出现的“妻子”却是陌生人。沐风从这场罪的迷局读出普遍的需要——人人皆需救赎，也唯有认识上帝才有出路。",
     reviews: [
       {
@@ -2628,7 +2629,7 @@ const FILMS = [
     year: 2019,
     director: "柯汶利",
     country: "中国",
-    genre: "犯罪/剧情/悬疑",
+    genre: "犯罪 / 剧情 / 悬疑",
     summary: "父亲李维杰用蒙太奇为家人脱罪，全城陷入真假之辩。肖朋由片名“没有牧人的羊”点题——救赎从羊圈之外而来，那是上帝的羔羊。",
     reviews: [
       {
@@ -2654,7 +2655,7 @@ const FILMS = [
     year: 2018,
     director: "彼得·法雷里",
     country: "美国",
-    genre: "剧情/传记/喜剧",
+    genre: "剧情 / 传记 / 喜剧",
     summary: "黑人钢琴家与白人司机的南方巡演之旅，偏见在相处中融化。“大维的麦子”从刺与梁木的比喻切入——看清自己眼中的梁木，才能真正看见他人。",
     reviews: [
       {
@@ -2699,7 +2700,7 @@ const FILMS = [
     year: 2014,
     director: "刁亦男",
     country: "中国",
-    genre: "犯罪/悬疑/剧情",
+    genre: "犯罪 / 悬疑 / 剧情",
     summary: "碎尸案悬而未决，落魄警察张自力在冰与火之间追索真相。肖朋从这部黑色电影读出传道书式的虚空——罪之下，万物都服在虚空之下，唯有光能照进白日焰火。",
     reviews: [
       {
@@ -2718,7 +2719,7 @@ const FILMS = [
     year: 2011,
     director: "秋昌旼",
     country: "韩国",
-    genre: "爱情/剧情",
+    genre: "爱情 / 剧情",
     summary: "首尔巷弄里两对老人的黄昏之恋，爱在迟暮中开花。沐风读出“爱你是一生相伴”——爱不是激情的瞬间，而是委身到底的恒久忍耐。",
     reviews: [
       {
@@ -2737,7 +2738,7 @@ const FILMS = [
     year: 1986,
     director: "罗兰·约菲",
     country: "英国",
-    genre: "剧情/历史",
+    genre: "剧情 / 历史",
     summary: "18世纪南美，耶稣会士在瀑布之上向瓜拉尼人传教，却被殖民条约出卖。舒念记下无名殉道者的脚踪——一粒麦子落在地里死了，就结出许多子粒来。",
     reviews: [
       {
@@ -2756,7 +2757,7 @@ const FILMS = [
     year: 2018,
     director: "张罗平",
     country: "中国",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "疏离的父子在乡野时光中彼此靠近，父爱无声治愈童年。沐风由此写父爱的医治——地上的父亲尚且如此，何况天上的父。",
     reviews: [
       {
@@ -2775,7 +2776,7 @@ const FILMS = [
     year: 2013,
     director: "本·斯蒂勒",
     country: "美国",
-    genre: "冒险/喜剧/剧情",
+    genre: "冒险 / 喜剧 / 剧情",
     summary: "杂志社职员米蒂为找一张底片，从白日梦走进真实的冒险。李道南点出寻找的终点——那个真实的自我就是耶稣，因为我们是上帝按祂形象造的。",
     reviews: [
       {
@@ -2794,7 +2795,7 @@ const FILMS = [
     year: 2022,
     director: "杨荔钠",
     country: "中国",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "85岁的母亲照顾65岁患阿尔茨海默症的女儿，爱在遗忘中愈发清晰。沐风写道：留下余生来爱你的那个人就在身边——人生再艰苦，也当微笑面对。",
     reviews: [
       {
@@ -2831,8 +2832,8 @@ const FILMS = [
     titleEn: "On Wings of Eagles",
     year: 2016,
     director: "冼杞然",
-    country: "中国/中国香港/美国",
-    genre: "传记/剧情/历史",
+    country: "中国 / 中国香港 / 美国",
+    genre: "传记 / 剧情 / 历史",
     summary: "奥运冠军李爱锐（Eric Liddell）留守潍县集中营，把最后的力气给了他人。舒念记下这位《烈火战车》主人公的终局——舍己到底，就是终极胜利。",
     reviews: [
       {
@@ -2851,7 +2852,7 @@ const FILMS = [
     year: 2022,
     director: "刘江江",
     country: "中国",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "殡葬师莫三妹带着孤女武小文，在“人生大事”中学会告别与担当。沐风由此思考生死——人怎么活才有意义，向死而生方知爱的分量。",
     reviews: [
       {
@@ -2869,8 +2870,8 @@ const FILMS = [
     titleEn: "The Farewell",
     year: 2019,
     director: "王子逸",
-    country: "美国/中国",
-    genre: "剧情/家庭",
+    country: "美国 / 中国",
+    genre: "剧情 / 家庭",
     summary: "华裔家庭向绝症奶奶隐瞒病情，用一场婚礼完成告别。舒华由这场“善意的谎言”写死亡观——积极地建立死亡观，人才能更好理解生命的意义。",
     reviews: [
       {
@@ -2889,7 +2890,7 @@ const FILMS = [
     year: 2017,
     director: "斯图尔特·哈泽尔丁",
     country: "美国",
-    genre: "剧情/奇幻",
+    genre: "剧情 / 奇幻",
     summary: "麦克在丧女之痛中收到署名“老爹”的信，在陋室中与三位一体相遇。舒华借The Shack的对话写医治——我们都误解了上帝，祂不在痛苦之外，而在痛苦之中。",
     reviews: [
       {
@@ -2915,7 +2916,7 @@ const FILMS = [
     year: 2007,
     director: "罗伯·莱纳",
     country: "美国",
-    genre: "剧情/喜剧",
+    genre: "剧情 / 喜剧",
     summary: "两个绝症病人带着遗愿清单环游世界，在告别前学会喜乐。沐风与李道南先后执笔——赤裸裸地来，也必赤裸裸地去，清单的尽头是生命的归宿。",
     reviews: [
       {
@@ -2941,7 +2942,7 @@ const FILMS = [
     year: 2020,
     director: "河允宰",
     country: "韩国",
-    genre: "剧情/黑色喜剧",
+    genre: "剧情 / 黑色喜剧",
     summary: "公路旁的轮胎修理夫妇靠撒钉子招揽生意，直到良心醒来。沐风从这部韩国黑色喜剧读出人性的贪婪——扎破别人轮胎的钉子，最终扎在自己心上。",
     reviews: [
       {
@@ -2960,7 +2961,7 @@ const FILMS = [
     year: 2011,
     director: "艾利克斯·肯德里克",
     country: "美国",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "四位警察父亲在丧女之痛后，以上帝之名签下父职承诺书。沐风写道：人生无常，勇敢直面自己并依靠上帝，才是真正的勇气。",
     reviews: [
       {
@@ -2978,8 +2979,8 @@ const FILMS = [
     titleEn: "12 Years a Slave",
     year: 2013,
     director: "史蒂夫·麦奎因",
-    country: "美国/英国",
-    genre: "剧情/传记/历史",
+    country: "美国 / 英国",
+    genre: "剧情 / 传记 / 历史",
     summary: "自由黑人所罗门被诱拐为奴十二年，凭信念与琴声存活。李道南反思蓄奴制——以圣经之名行奴役之实，正是信仰被扭曲的镜鉴。",
     reviews: [
       {
@@ -3016,8 +3017,8 @@ const FILMS = [
     titleEn: "The Young and Prodigious T.S. Spivet",
     year: 2013,
     director: "让-皮埃尔·热内",
-    country: "法国/加拿大",
-    genre: "剧情/冒险/家庭",
+    country: "法国 / 加拿大",
+    genre: "剧情 / 冒险 / 家庭",
     summary: "天才少年斯派维带着永动机模型独自横穿美国领奖。李道南从“天下之才”写恩赐——才华是上帝的托付，家庭的接纳是它生长的土壤。",
     reviews: [
       {
@@ -3055,7 +3056,7 @@ const FILMS = [
     year: 2015,
     director: "艾利克斯·肯德里克",
     country: "美国",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "婚姻濒危的夫妇在祷告密室里打了一场看不见的仗。这部肯德里克兄弟的作品被读作信仰实践的教科书——得胜的信仰生活来自恒久的祷告。",
     reviews: [
       {
@@ -3081,7 +3082,7 @@ const FILMS = [
     year: 2021,
     director: "唐·霍尔 / 卡洛斯·洛佩兹·埃斯特拉达",
     country: "美国",
-    genre: "动画/奇幻/冒险",
+    genre: "动画 / 奇幻 / 冒险",
     summary: "分裂五百年的神龙国度，拉雅要集齐龙珠重聚人心。李道南由分裂读教会——山头林立正是偶像作祟，打破偶像，才能成长与合一。",
     reviews: [
       {
@@ -3100,7 +3101,7 @@ const FILMS = [
     year: 1996,
     director: "周星驰 / 谷德昭",
     country: "中国香港",
-    genre: "喜剧/动作",
+    genre: "喜剧 / 动作",
     summary: "无厘头密探零零发在朝堂与家庭之间左支右绌。“天路客何”从周星驰的喜剧读婚姻——爱情的保鲜靠的不是新鲜感，而是委身与经营。",
     reviews: [
       {
@@ -3119,7 +3120,7 @@ const FILMS = [
     year: 2015,
     director: "迈克·范·迪姆",
     country: "荷兰",
-    genre: "喜剧/爱情",
+    genre: "喜剧 / 爱情",
     summary: "厌世富豪雅各布向“意外制造公司”预订自己的死亡，却因爱恋重燃生机。李道南写道：认真生活的人总能偶遇生活的美好——生命自会为爱留一扇门。",
     reviews: [
       {
@@ -3138,7 +3139,7 @@ const FILMS = [
     year: 2020,
     director: "韩延",
     country: "中国大陆",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "两个抗癌家庭在病痛中彼此打气，把奖励颁给认真活着的人。李道南由客西马尼园读苦难——耶稣也曾软弱，苦难面前没有勇者，只有被爱托住的人。",
     reviews: [
       {
@@ -3157,7 +3158,7 @@ const FILMS = [
     year: 2021,
     director: "殷若昕",
     country: "中国大陆",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "父母骤逝，安然在前程与幼弟之间被迫抉择。吴小曼借“谁是我的母亲”一问，把亲情从血缘扩展到爱的群体——被安排的人生之外，还有更大的家。",
     reviews: [
       {
@@ -3176,7 +3177,7 @@ const FILMS = [
     year: 2011,
     director: "黄东赫",
     country: "韩国",
-    genre: "剧情/犯罪",
+    genre: "剧情 / 犯罪",
     summary: "聋哑学校性侵案在律师与教师的坚持下被撕开。沐风与志献先后执笔——基督徒面对罪恶不能沉默，你们是世上的光，当为正义发声。",
     reviews: [
       {
@@ -3202,7 +3203,7 @@ const FILMS = [
     year: 2012,
     director: "布莱恩·罗宾斯",
     country: "美国",
-    genre: "喜剧/剧情",
+    genre: "喜剧 / 剧情",
     summary: "口若悬河的经纪人杰克发现生命只剩一千个词，每说一词树落一叶。李道南写“用生命去改变生命”——言语有价，沉默让人重新听见真实。",
     reviews: [
       {
@@ -3221,7 +3222,7 @@ const FILMS = [
     year: 2021,
     director: "贾玲",
     country: "中国大陆",
-    genre: "喜剧/剧情",
+    genre: "喜剧 / 剧情",
     summary: "贾玲穿越回1981年，只想让母亲高兴一回。舒念、李道南、沐风三篇同评——在线性不可重来的时间里尽力去爱，别等到终点才发现那份先在的爱。",
     reviews: [
       {
@@ -3254,7 +3255,7 @@ const FILMS = [
     year: 2020,
     director: "常远",
     country: "中国大陆",
-    genre: "喜剧/爱情",
+    genre: "喜剧 / 爱情",
     summary: "洁癖症患者鲍抱用仪式把自己锁进套子，直到爱把他拥入怀中。李道南与沐风先后执笔——仪式化的信仰如同强迫症，唯有信仰真正医治人内心的问题。",
     reviews: [
       {
@@ -3280,7 +3281,7 @@ const FILMS = [
     year: 2006,
     director: "弗兰克·科拉奇",
     country: "美国",
-    genre: "喜剧/奇幻/剧情",
+    genre: "喜剧 / 奇幻 / 剧情",
     summary: "工作狂迈克尔得到万能遥控器，快进人生却错过了人生。李道南以尼哥底母之问作结——人生无法重来，除非重生。",
     reviews: [
       {
@@ -3299,7 +3300,7 @@ const FILMS = [
     year: 1998,
     director: "汤姆·沙迪亚克",
     country: "美国",
-    genre: "喜剧/剧情/传记",
+    genre: "喜剧 / 剧情 / 传记",
     summary: "医学生帕奇·亚当斯用幽默医治病人，把医院变成笑声之地。沐风写心灵医治——真正的医治是生命的转换和蜕变，而不止于身体的痊愈。",
     reviews: [
       {
@@ -3318,7 +3319,7 @@ const FILMS = [
     year: 2020,
     director: "乔尔·克劳福德",
     country: "美国",
-    genre: "动画/喜剧/冒险",
+    genre: "动画 / 喜剧 / 冒险",
     summary: "原始人一家闯进文明人的围墙乐园，规则与自由相撞。李道南提醒——规则太多就造出法利赛人，耶稣说安息日是为人设立的，人才是目的。",
     reviews: [
       {
@@ -3356,7 +3357,7 @@ const FILMS = [
     year: 2020,
     director: "派蒂·杰金斯",
     country: "美国",
-    genre: "动作/奇幻/超级英雄",
+    genre: "动作 / 奇幻 / 超级英雄",
     summary: "许愿石让全世界梦想成真，代价却是各人最宝贵之物。李道南对照旷野三试探——耶稣拒绝的捷径，正是许愿石贩卖的谎言。",
     reviews: [
       {
@@ -3375,7 +3376,7 @@ const FILMS = [
     year: 2020,
     director: "彼特·道格特",
     country: "美国",
-    genre: "动画/奇幻/家庭",
+    genre: "动画 / 奇幻 / 家庭",
     summary: "爵士乐手乔在生死之间寻找灵魂的“火花”。李道南自省——受洗后的属灵日常也会失去火花，基督徒当学会在平凡中重新发现恩典。",
     reviews: [
       {
@@ -3394,7 +3395,7 @@ const FILMS = [
     year: 2020,
     director: "陈可辛",
     country: "中国",
-    genre: "剧情/体育",
+    genre: "剧情 / 体育",
     summary: "中国女排三十年沉浮，郎平与朱婷两代人追问“为什么打球”。李道南由九十九只羊的比喻写集体与个人——集体的存在是为了成全每一个人，别为信仰留遗憾。",
     reviews: [
       {
@@ -3413,7 +3414,7 @@ const FILMS = [
     year: 2017,
     director: "马特·里夫斯",
     country: "美国",
-    genre: "科幻/动作",
+    genre: "科幻 / 动作",
     summary: "凯撒率猿族出埃及式远征，在仇恨与怜悯之间抉择。这篇读者来稿写道——唯有爱才是得胜的希望，仇恨只会带来毁灭。",
     reviews: [
       {
@@ -3431,8 +3432,8 @@ const FILMS = [
     titleEn: "Escape from Pretoria",
     year: 2020,
     director: "弗朗西斯·安南",
-    country: "英国/澳大利亚",
-    genre: "剧情/惊悚",
+    country: "英国 / 澳大利亚",
+    genre: "剧情 / 惊悚",
     summary: "反种族隔离青年用木钥匙逃出比勒陀利亚监狱。韩恩泽写道——在不公义的社会里应学会坚守立场，自由始于不肯同流的心。",
     reviews: [
       {
@@ -3451,7 +3452,7 @@ const FILMS = [
     year: 2020,
     director: "管虎",
     country: "中国",
-    genre: "战争/历史",
+    genre: "战争 / 历史",
     summary: "四行仓库八百壮士背水一战，对岸租界灯红酒绿。韩恩泽由生死一河之隔写人生——应更有意义地活在当下，因为生命的分量在于为何而活。",
     reviews: [
       {
@@ -3470,7 +3471,7 @@ const FILMS = [
     year: 2015,
     director: "彼得·孙",
     country: "美国",
-    genre: "动画/家庭/冒险",
+    genre: "动画 / 家庭 / 冒险",
     summary: "胆小的恐龙阿洛与人类幼崽结伴回家，在恐惧中长出勇气。李道南写道——勇敢并不是没有恐惧，而是带着恐惧仍然前行。",
     reviews: [
       {
@@ -3489,7 +3490,7 @@ const FILMS = [
     year: 2019,
     director: "马克斯·帕赫曼",
     country: "美国",
-    genre: "惊悚/恐怖",
+    genre: "惊悚 / 恐怖",
     summary: "无证劳工被雇主奴役在地下，求生之战撕开人性的黑暗。韩恩泽提醒——基督徒当内心清洁，坚守信仰的底线，不可让贪婪把人变成魔。",
     reviews: [
       {
@@ -3508,7 +3509,7 @@ const FILMS = [
     year: 1951,
     director: "茂文·勒鲁瓦",
     country: "美国",
-    genre: "历史/剧情",
+    genre: "历史 / 剧情",
     summary: "尼禄焚城嫁祸基督徒，罗马军官在殉道者群像前折服。韩恩泽从这部1951年史诗写信仰的力量——唯有信仰能拯救生命，暴君终将过去。",
     reviews: [
       {
@@ -3527,7 +3528,7 @@ const FILMS = [
     year: 2019,
     director: "加尔德·加兹特鲁·乌鲁蒂亚",
     country: "西班牙",
-    genre: "科幻/惊悚",
+    genre: "科幻 / 惊悚",
     summary: "垂直监狱每层分食一桌残羹，人性在饥饿中现形。韩恩泽发问——生存与真理相冲突时该如何选择？答案决定我们是谁。",
     reviews: [
       {
@@ -3546,7 +3547,7 @@ const FILMS = [
     year: 2018,
     director: "安德鲁·欧文、乔恩·欧文（欧文兄弟）",
     country: "美国",
-    genre: "剧情/传记/音乐",
+    genre: "剧情 / 传记 / 音乐",
     summary: "乡村歌手巴特把破碎的父子故事写成金曲《I Can Only Imagine》。中云写道——爱不能只无声流淌，当勇于表达出来，饶恕成就了这首歌。",
     reviews: [
       {
@@ -3584,7 +3585,7 @@ const FILMS = [
     year: 2014,
     director: "徐昂",
     country: "中国",
-    genre: "剧情/犯罪",
+    genre: "剧情 / 犯罪",
     summary: "十二位家长模拟陪审团，为一桩“弑父案”争辩到底。耶雅亿从争论读关系——偏见退场之处，倾听开始；家庭如法庭，需要每一票的诚实。",
     reviews: [
       {
@@ -3603,7 +3604,7 @@ const FILMS = [
     year: 2019,
     director: "罗珊·道森",
     country: "美国",
-    genre: "剧情/传记",
+    genre: "剧情 / 传记",
     summary: "落水少年心跳停止45分钟，母亲的祷告见证生命奇迹。小斌写道——唯有神能突破死亡带来生命的奇迹，祷告是绝境中的通道。",
     reviews: [
       {
@@ -3622,7 +3623,7 @@ const FILMS = [
     year: 2018,
     director: "落落",
     country: "中国",
-    genre: "剧情/青春",
+    genre: "剧情 / 青春",
     summary: "校园霸凌把易遥推向河流，沉默的旁观者人人有份。志献疾呼——青少年霸凌何时止，惟愿福音使人良善，抚平伤痛。",
     reviews: [
       {
@@ -3641,7 +3642,7 @@ const FILMS = [
     year: 2013,
     director: "托马斯·绍博、埃莱娜·吉罗",
     country: "法国",
-    genre: "动画/冒险",
+    genre: "动画 / 冒险",
     summary: "一只瓢虫与黑蚁军团结盟，在草丛世界历险成长。李道南写道——挫折之后才是成长，微小者的世界同样有上帝的看顾。",
     reviews: [
       {
@@ -3660,7 +3661,7 @@ const FILMS = [
     year: 2019,
     director: "饺子",
     country: "中国",
-    genre: "动画/奇幻",
+    genre: "动画 / 奇幻",
     summary: "魔丸转世的哪吒在偏见中呐喊“我命由我不由天”。小斌反转片名口号——“我命由主不由我”才是真谛，罪的辖制唯有救赎能解。",
     reviews: [
       {
@@ -3679,7 +3680,7 @@ const FILMS = [
     year: 2019,
     director: "邓超、俞白眉",
     country: "中国",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "被学校放弃的马飞在父亲的“补习班”里找回自己。小斌由希伯来文“罪”字点题——罪就是射不中靶心，教育与人生都需要重新瞄准。",
     reviews: [
       {
@@ -3717,7 +3718,7 @@ const FILMS = [
     year: 2014,
     director: "安吉丽娜·朱莉",
     country: "美国",
-    genre: "传记/战争/剧情",
+    genre: "传记 / 战争 / 剧情",
     summary: "奥运选手赞佩里尼历经坠机、漂流与战俘营而不屈。小斌与康晓蓉先后执笔——坚不可摧的不是意志，而是上帝的爱；他归主后饶恕了狱卒。",
     reviews: [
       {
@@ -3750,7 +3751,7 @@ const FILMS = [
     year: 2019,
     director: "周星驰",
     country: "中国",
-    genre: "喜剧/剧情",
+    genre: "喜剧 / 剧情",
     summary: "龙套演员如梦被现实反复羞辱，仍不肯放下剧本。李道南以野地百合作解——小人物的坚持自有上帝的看顾，所罗门的荣华不及一朵花。",
     reviews: [
       {
@@ -3769,7 +3770,7 @@ const FILMS = [
     year: 2019,
     director: "宁浩",
     country: "中国",
-    genre: "喜剧/科幻",
+    genre: "喜剧 / 科幻",
     summary: "耍猴人误接外星来客，一场荒诞的“文明”碰撞。李道南由伊甸园写傲慢——杀死人类自己的，是那与生俱来的傲慢。",
     reviews: [
       {
@@ -3788,7 +3789,7 @@ const FILMS = [
     year: 2002,
     director: "安德鲁·尼科尔",
     country: "美国",
-    genre: "科幻/剧情",
+    genre: "科幻 / 剧情",
     summary: "过气导演用数字演员西蒙妮骗过全世界。李道南写道——眼见并不为实的时代，信仰更显意义；真实比完美更接近上帝。",
     reviews: [
       {
@@ -3807,7 +3808,7 @@ const FILMS = [
     year: 2010,
     director: "阿努莎·里兹维",
     country: "印度",
-    genre: "喜剧/剧情/讽刺",
+    genre: "喜剧 / 剧情 / 讽刺",
     summary: "农民纳塔被媒体围观的“自杀直播”，一场消费苦难的狂欢。李道南对照行淫被抓的女人——流量时代的石头人人在扔，耶稣却蹲下画字。",
     reviews: [
       {
@@ -3852,7 +3853,7 @@ const FILMS = [
     year: 2018,
     director: "饶晓志",
     country: "中国",
-    genre: "喜剧/剧情",
+    genre: "喜剧 / 剧情",
     summary: "一把丢失的猎枪串起一群小人物的尊严之战。李道南写道——耶稣也是无名之辈，马槽与十字架之间，无名者被记念。",
     reviews: [
       {
@@ -3871,7 +3872,7 @@ const FILMS = [
     year: 2017,
     director: "李·昂克里奇（Lee Unkrich）",
     country: "美国",
-    genre: "动画/奇幻",
+    genre: "动画 / 奇幻",
     summary: "小米格误入亡灵世界，音乐与记忆牵起家的纽带。李道南与Contra先后执笔——真正的死亡是被亲人忘记，而对死亡的终极回答只在信仰里。",
     reviews: [
       {
@@ -3897,7 +3898,7 @@ const FILMS = [
     year: 2013,
     director: "维卡斯·巴尔（Vikas Bahl）",
     country: "印度",
-    genre: "剧情/喜剧",
+    genre: "剧情 / 喜剧",
     summary: "婚礼被取消的拉妮独自踏上蜜月之旅，旅途把她变成自己的女王。李道南写成长——经过旅途，才能成为自己的女王；破碎是成全的开始。",
     reviews: [
       {
@@ -3935,7 +3936,7 @@ const FILMS = [
     year: 2018,
     director: "张艺谋",
     country: "中国",
-    genre: "剧情/武侠",
+    genre: "剧情 / 武侠",
     summary: "替身“影子”在权谋棋局中寻找真实的自己。志献以诗篇139作答——受造奇妙可畏，繁华世界中，你真实的自我在造你的主那里。",
     reviews: [
       {
@@ -3954,7 +3955,7 @@ const FILMS = [
     year: 2005,
     director: "加文·胡德（Gavin Hood）",
     country: "南非",
-    genre: "剧情/犯罪",
+    genre: "剧情 / 犯罪",
     summary: "约翰内斯堡少年暴徒劫车后发现后座的婴儿，人性在啼哭中苏醒。李道南写道——真正的救赎在生活里，世界没有放弃茨otsi，恩典也不会。",
     reviews: [
       {
@@ -3973,7 +3974,7 @@ const FILMS = [
     year: 2018,
     director: "黄渤",
     country: "中国",
-    genre: "剧情/喜剧",
+    genre: "剧情 / 喜剧",
     summary: "公司团建流落荒岛，权力、货币与信仰轮番登场。小斌与王璐德先后执笔——这是一则诺亚方舟寓言，惧怕的统治之外，耶稣是道路真理生命。",
     reviews: [
       {
@@ -4018,7 +4019,7 @@ const FILMS = [
     year: 2018,
     director: "安德鲁·海亚特（Andrew Hyatt）",
     country: "美国",
-    genre: "剧情/宗教历史",
+    genre: "剧情 / 宗教历史",
     summary: "尼禄迫害下的罗马，路加潜入监狱记下保罗的最后见证。这篇福音影评写道——影片真正的主角是受逼迫的初代教会，那首赞美诗至今未完。",
     reviews: [
       {
@@ -4037,7 +4038,7 @@ const FILMS = [
     year: 2018,
     director: "罗森·马歇尔·瑟伯（Rawson Marshall Thurber）",
     country: "美国",
-    genre: "动作/冒险",
+    genre: "动作 / 冒险",
     summary: "断腿保安在千米高塔火海中救回家人。这篇福音影评由摩天大楼读巴别塔——每个人心中都有一座通天塔，唯有爱能拆毁与重建。",
     reviews: [
       {
@@ -4094,7 +4095,7 @@ const FILMS = [
     year: 2013,
     director: "柯克·德·米科、克里斯·桑德斯",
     country: "美国",
-    genre: "动画/冒险",
+    genre: "动画 / 冒险",
     summary: "原始人一家被迫离开洞穴，追着阳光寻找明天。李道南发问——教会是否成了我们的洞穴？走出洞穴，才能迎接太阳。",
     reviews: [
       {
@@ -4132,7 +4133,7 @@ const FILMS = [
     year: 2017,
     director: "斯蒂芬·卓博斯基（Stephen Chbosky）",
     country: "美国",
-    genre: "剧情/家庭",
+    genre: "剧情 / 家庭",
     summary: "面部缺陷的奥吉走进普通学校，善良在目光中传染。李道南写道——心在哪里，世界就在哪里；盯着罪看是律法，看见恩赐才是恩典。",
     reviews: [
       {
@@ -4195,7 +4196,7 @@ const FILMS = [
     titleEn: "Three Billboards Outside Ebbing, Missouri",
     year: 2017,
     director: "马丁·麦克唐纳（Martin McDonagh）",
-    country: "美国/英国",
+    country: "美国 / 英国",
     genre: "犯罪剧情",
     summary: "三块广告牌把丧女之痛烧成小镇的怒火，暴力生出暴力。胡志伟以罗马书作结——世人都犯了罪，亏缺了上帝的荣耀；愤怒尽头需要恩典。",
     reviews: [
@@ -4234,7 +4235,7 @@ const FILMS = [
     year: 2017,
     director: "阿德瓦·香登（Advait Chandan）",
     country: "印度",
-    genre: "剧情/音乐",
+    genre: "剧情 / 音乐",
     summary: "蒙面少女尹希娅把歌声传上网络，冲破家暴与偏见。康晓蓉以弥迦书6:8作解——行公义、好怜悯，艺术的树美叶茂，根须在真理里。",
     reviews: [
       {
@@ -4293,7 +4294,7 @@ const FILMS = [
     year: 2017,
     director: "迪安·德夫林",
     country: "美国",
-    genre: "科幻/灾难",
+    genre: "科幻 / 灾难",
     summary: "气候控制卫星失控，人造灾难席卷全球。苏艺由创世记的管家职分发出提醒——管理受造界是上帝的托付，勿让《全球风暴》成为现实。",
     reviews: [
       {
@@ -4337,8 +4338,8 @@ const FILMS = [
     titleEn: "Colonia",
     year: 2015,
     director: "佛罗瑞·加仑伯格",
-    country: "德国/卢森堡/法国",
-    genre: "惊悚/剧情",
+    country: "德国 / 卢森堡 / 法国",
+    genre: "惊悚 / 剧情",
     summary: "智利军政府庇护下的“尊严殖民地”，邪教以圣洁之名行控制之实。这篇福音影评剖析宗教控制的话术——制造“罪”，再贩卖“赦免”。",
     reviews: [
       {
@@ -4356,8 +4357,8 @@ const FILMS = [
     titleEn: "The Great Wall",
     year: 2016,
     director: "张艺谋",
-    country: "中国/美国",
-    genre: "奇幻/动作",
+    country: "中国 / 美国",
+    genre: "奇幻 / 动作",
     summary: "饕餮六十年一袭，长城内外人性与贪婪对峙。苏艺点题——贪婪如怪物吞噬人心，当知足常乐，因为明天自有明天的忧虑。",
     reviews: [
       {
@@ -4376,7 +4377,7 @@ const FILMS = [
     year: 2003,
     director: "特瑞·茨威戈夫",
     country: "美国",
-    genre: "喜剧/犯罪",
+    genre: "喜剧 / 犯罪",
     summary: "劣迹斑斑的假圣诞老人在抢劫计划中遇见一个孩子的信任。这篇福音影评写道——实实在在地去爱，才能实实在在地得到爱；耶稣的爱正是如此。",
     reviews: [
       {
@@ -4395,7 +4396,7 @@ const FILMS = [
     year: 1957,
     director: "英格玛·伯格曼",
     country: "瑞典",
-    genre: "剧情/奇幻",
+    genre: "剧情 / 奇幻",
     summary: "十字军骑士与死神对弈，在瘟疫年代追问上帝的沉默。言雨长文细读伯格曼——被死神之手抓住的人中，唯清心的约瑟一家幸免：清心的人有福了。",
     reviews: [
       {
@@ -4414,7 +4415,7 @@ const FILMS = [
     year: 2016,
     director: "帕特丽夏·里根",
     country: "美国",
-    genre: "剧情/传记/家庭",
+    genre: "剧情 / 传记 / 家庭",
     summary: "绝症女孩坠树后离奇痊愈，一家人在怀疑与感恩之间重建信心。清心由这桩真实见证写道——奇迹就是神在我们中间。",
     reviews: [
       {
@@ -4433,7 +4434,7 @@ const FILMS = [
     year: 2009,
     director: "肖恩·利维",
     country: "美国",
-    genre: "喜剧/奇幻/冒险",
+    genre: "喜剧 / 奇幻 / 冒险",
     summary: "守夜人赖瑞重返复活的史密森尼博物馆，对阵法老卡门拉。苏艺借大卫战歌利亚点题——神是我们要倚靠的巨人。",
     reviews: [
       {
@@ -4452,7 +4453,7 @@ const FILMS = [
     year: 2016,
     director: "林德禄",
     country: "中国香港",
-    genre: "犯罪/动作",
+    genre: "犯罪 / 动作",
     summary: "廉政公署追查马场洗钱案，欲望的链条环环相扣。苏艺以提摩太前书作结——贪财是万恶之根；人心难满，欲海难填。",
     reviews: [
       {
@@ -4471,7 +4472,7 @@ const FILMS = [
     year: 2005,
     director: "乔·怀特",
     country: "英国",
-    genre: "爱情/剧情",
+    genre: "爱情 / 剧情",
     summary: "达西与伊丽莎白在傲慢与偏见中彼此打磨，爱情终于成熟。苏艺读出“爱情的修剪”——人的爱需要修剪，神的爱先于配得：基督在我们还作罪人时为我们死。",
     reviews: [
       {
@@ -4490,7 +4491,7 @@ const FILMS = [
     year: 2006,
     director: "肖恩·利维",
     country: "美国",
-    genre: "喜剧/奇幻/冒险",
+    genre: "喜剧 / 奇幻 / 冒险",
     summary: "博物馆的展品夜夜复活，守夜人赖瑞手忙脚乱中学会带领。苏艺从中读出两点功课——人有上帝的形象，也需要信心去承担。",
     reviews: [
       {
@@ -4509,7 +4510,7 @@ const FILMS = [
     year: 2016,
     director: "提莫·贝克曼贝托夫",
     country: "美国",
-    genre: "历史/动作/剧情",
+    genre: "历史 / 动作 / 剧情",
     summary: "2016年新版宾虚重拍复仇与饶恕的史诗。苏艺批评中国上映版刻意剪掉耶稣的戏份——只剩《宾虚》，没有基督，剧情因此突兀。",
     reviews: [
       {
@@ -4528,7 +4529,7 @@ const FILMS = [
     year: 2016,
     director: "戴夫·格林 (Dave Green)",
     country: "美国",
-    genre: "动作/科幻/冒险",
+    genre: "动作 / 科幻 / 冒险",
     summary: "四只神龟对阵破影而出的斯莱德。苏艺把四种性格读成团队的镜子——恩赐各异，彼此配搭，教会的服事亦然。",
     reviews: [
       {
@@ -4547,7 +4548,7 @@ const FILMS = [
     year: 2016,
     director: "罗兰·艾默里奇 (Roland Emmerich)",
     country: "美国",
-    genre: "科幻/灾难/动作",
+    genre: "科幻 / 灾难 / 动作",
     summary: "外星母舰卷土重来，人类再次背水一战。苏艺笔锋一转——真正需要卷土重来的，是福音；患难正是试炼信心的时刻。",
     reviews: [
       {
@@ -4566,7 +4567,7 @@ const FILMS = [
     year: 2014,
     director: "拉库马·希拉尼 (Rajkumar Hirani)",
     country: "印度",
-    genre: "喜剧/剧情",
+    genre: "喜剧 / 剧情",
     summary: "外星人PK落在地球，用最天真的逻辑追问各大宗教。李道南写道——若神来这个星球寻找自己，祂要找的不是宗教的外衣，而是敬拜祂的真心。",
     reviews: [
       {
@@ -4592,7 +4593,7 @@ const FILMS = [
     year: 2016,
     director: "克里斯·雷纳德 (Chris Renaud)",
     country: "美国",
-    genre: "动画/喜剧",
+    genre: "动画 / 喜剧",
     summary: "主人出门后，宠物们的秘密生活鸡飞狗跳。苏艺从中学到三点——爱是接纳、寻找与归家，正如基督寻找迷失的我们。",
     reviews: [
       {
@@ -4611,7 +4612,7 @@ const FILMS = [
     year: 2016,
     director: "塞德里克·尼古拉斯-特罗扬 (Cedric Nicolas-Troyan)",
     country: "美国",
-    genre: "奇幻/动作/冒险",
+    genre: "奇幻 / 动作 / 冒险",
     summary: "冰雪女王禁绝爱情，猎神夫妇用爱破咒。苏艺以哥林多前书作结——爱是永不止息，永远不会失败。",
     reviews: [
       {
@@ -4630,7 +4631,7 @@ const FILMS = [
     year: 2016,
     director: "亚历克斯·普罗亚斯 (Alex Proyas)",
     country: "美国",
-    genre: "奇幻/动作",
+    genre: "奇幻 / 动作",
     summary: "埃及神祇争夺王座，凡人贝克闯入诸神之战。苏艺读出末日的坐标——今生的作为是进入来生的参考，审判在乎怜悯与信实。",
     reviews: [
       {
@@ -4649,7 +4650,7 @@ const FILMS = [
     year: 2016,
     director: "布莱恩·辛格 (Bryan Singer)",
     country: "美国",
-    genre: "科幻/动作",
+    genre: "科幻 / 动作",
     summary: "自诩为神的天启唤醒四骑士，变种人内战一触即发。苏艺点题——伪神再威武都会消逝，唯真神永恒长存。",
     reviews: [
       {
@@ -4668,7 +4669,7 @@ const FILMS = [
     year: 2016,
     director: "安东尼·罗素、乔·罗素 (Anthony & Joe Russo)",
     country: "美国",
-    genre: "科幻/动作",
+    genre: "科幻 / 动作",
     summary: "内战撕裂复仇者联盟，队长为一个朋友对抗全世界。王艺霖写道——看重每一个人的价值，这正是福音的逻辑；唯有耶稣是真正的超级英雄。",
     reviews: [
       {
@@ -4686,8 +4687,8 @@ const FILMS = [
     titleEn: "Kung Fu Panda 3",
     year: 2016,
     director: "余仁英 (Jennifer Yuh Nelson)、亚历山德罗·卡罗尼 (Alessandro Carloni)",
-    country: "美国/中国",
-    genre: "动画/喜剧",
+    country: "美国 / 中国",
+    genre: "动画 / 喜剧",
     summary: "阿宝回到熊猫村，学“气”成师对抗天煞。岳恩总结六大信仰功课——“气”之于熊猫，恰如圣灵之于信徒：从领受到传递。",
     reviews: [
       {
@@ -4706,7 +4707,7 @@ const FILMS = [
     year: 2015,
     director: "汤姆·麦卡锡 (Tom McCarthy)",
     country: "美国",
-    genre: "剧情/传记",
+    genre: "剧情 / 传记",
     summary: "《波士顿环球报》聚焦小组揭开天主教会性侵掩盖案。郑欣荣评述这部奥斯卡最佳影片——新闻的勇气照进教会的暗处，真相是悔改的起点。",
     reviews: [
       {
@@ -4725,7 +4726,7 @@ const FILMS = [
     year: 2015,
     director: "马克·奥斯本 (Mark Osborne)",
     country: "法国",
-    genre: "动画/奇幻",
+    genre: "动画 / 奇幻",
     summary: "小女孩在功利主义的成长表格外，遇见飞行员与小王子的故事。郑欣荣读出救赎色彩——用心才能看见本质，孩童的眼睛离天国更近。",
     reviews: [
       {
@@ -4763,7 +4764,7 @@ const FILMS = [
     year: 2015,
     director: "布拉德·佩顿 (Brad Peyton)",
     country: "美国",
-    genre: "灾难/动作",
+    genre: "灾难 / 动作",
     summary: "圣安地列斯断层崩裂，救援飞行员穿越废墟寻回家人。“和爱稣”点题——灾难中人人都在呼喊父亲，别忘了给天上的爸爸打电话。",
     reviews: [
       {
@@ -4782,7 +4783,7 @@ const FILMS = [
     year: 2015,
     director: "苏有朋",
     country: "中国",
-    genre: "剧情/爱情/青春",
+    genre: "剧情 / 爱情 / 青春",
     summary: "青春在左耳的私语中错位生长，爱与被爱都留下伤痕。“和爱稣”写道——爱和被爱的感觉，最终都指向那位先爱我们的神与浪子的归家。",
     reviews: [
       {
@@ -4801,7 +4802,7 @@ const FILMS = [
     year: 2015,
     director: "温子仁（James Wan）",
     country: "美国",
-    genre: "动作/冒险",
+    genre: "动作 / 冒险",
     summary: "速激家族送别保罗·沃克，速度与情义并驰。这篇福音影评记下四大感动——万事互相效力，叫爱神的人得益处。",
     reviews: [
       {
@@ -4820,7 +4821,7 @@ const FILMS = [
     year: 2015,
     director: "肯尼思·布拉纳（Kenneth Branagh）",
     country: "美国",
-    genre: "奇幻/爱情",
+    genre: "奇幻 / 爱情",
     summary: "真人版灰姑娘以善良与勇气回应命运的不公。这篇影评写道——“要勇敢，要善良”让人想到圣经中的爱；上帝看的是内心。",
     reviews: [
       {
@@ -4839,7 +4840,7 @@ const FILMS = [
     year: 2013,
     director: "李焕庆",
     country: "韩国",
-    genre: "剧情/喜剧",
+    genre: "剧情 / 喜剧",
     summary: "智障父亲蒙冤入狱，七号房里囚犯们把女儿偷偷带到他身边。“和爱稣”由呼格案写到十字架——历史上最大的冤案，是无罪的耶稣替罪人受死。",
     reviews: [
       {
@@ -4858,7 +4859,7 @@ const FILMS = [
     year: 2014,
     director: "吕克·贝松",
     country: "法国",
-    genre: "科幻/动作",
+    genre: "科幻 / 动作",
     summary: "露西的大脑被药物开发到百分之百，成为无所不在的“超体”。王新毅以罗马书作答——没有上帝，又怎会真正知道生命之源？",
     reviews: [
       {
@@ -4873,11 +4874,11 @@ const FILMS = [
   {
     id: "xiayizhan-zaiaini",
     title: "下一站，再爱你",
-    titleEn: "",
+    titleEn: "Next Station I Love You",
     year: 2014,
     director: "李德威",
     country: "中国",
-    genre: "爱情/剧情",
+    genre: "爱情 / 剧情",
     summary: "绝症青年与守候他的恋人，以爱面对死亡的倒计时。施迦南两篇同评这部国产福音电影——爱情如死之坚强，因信仰而胜过死亡。",
     reviews: [
       {
@@ -4903,7 +4904,7 @@ const FILMS = [
     year: 2014,
     director: "道格·里曼",
     country: "美国",
-    genre: "科幻/动作",
+    genre: "科幻 / 动作",
     summary: "凯奇少校陷入战场死亡循环，一次次重来学会牺牲。“和爱稣”写道——日常生活的生与死也在循环，唯基督能终结徒劳的轮回。",
     reviews: [
       {
@@ -4947,8 +4948,8 @@ const FILMS = [
     titleEn: "The Lord of the Rings: The Fellowship of the Ring",
     year: 2001,
     director: "彼得·杰克逊",
-    country: "美国/新西兰",
-    genre: "奇幻/史诗",
+    country: "美国 / 新西兰",
+    genre: "奇幻 / 史诗",
     summary: "魔戒现身，护戒团契在中土启程。山雨读出“约”的魔法——戒指是约的记号，魔戒团契的忠诚映照着圣约的信实。",
     reviews: [
       {
@@ -5118,8 +5119,8 @@ const FILMS = [
     titleEn: "Le Concert",
     year: 2009,
     director: "拉杜·米哈伊拉努（Radu Mihaileanu）",
-    country: "法国/罗马尼亚/比利时",
-    genre: "剧情/喜剧/音乐",
+    country: "法国 / 罗马尼亚 / 比利时",
+    genre: "剧情 / 喜剧 / 音乐",
     summary: "被解职的苏联指挥家率杂牌乐团冒名赴巴黎，一曲柴可夫斯基找回失落三十年的和谐。石衡潭点题——人间一切和谐都来自于神，最后的和谐就是神的荣耀。",
     reviews: [
       {
@@ -5176,7 +5177,7 @@ const FILMS = [
     year: 2007,
     director: "冯小刚",
     country: "中国",
-    genre: "战争/剧情",
+    genre: "战争 / 剧情",
     summary: "连长谷子地为四十七个弟兄讨一个“烈士”的名分。石衡潭追问身份的确认——暂时者不能使暂时者永恒，人的身份唯有永恒者在永恒里确认。",
     reviews: [
       {
@@ -5194,8 +5195,8 @@ const FILMS = [
     titleEn: "The Children of Huangshi",
     year: 2008,
     director: "罗杰·斯波蒂斯伍德（Roger Spottiswoode）",
-    country: "澳大利亚/中国/德国",
-    genre: "战争/剧情/传记",
+    country: "澳大利亚 / 中国 / 德国",
+    genre: "战争 / 剧情 / 传记",
     summary: "英国记者何克带着六十个战争孤儿翻越雪山转移。石衡潭写穿越战火的大爱——以爱制止恨，让孩子们的灵魂苏醒过来。",
     reviews: [
       {
@@ -5214,7 +5215,7 @@ const FILMS = [
     year: 2003,
     director: "霍建起",
     country: "中国",
-    genre: "剧情/爱情",
+    genre: "剧情 / 爱情",
     summary: "回乡的林井河遇见昔日恋人暖，哑巴丈夫的宽厚令人动容。石衡潭点题“贫穷的人有福了”——生活把丰富加给自觉贫穷的人，唯基督立下谦卑的完全榜样。",
     reviews: [
       {
@@ -5233,7 +5234,7 @@ const FILMS = [
     year: 2002,
     director: "张一白",
     country: "中国",
-    genre: "爱情/剧情",
+    genre: "爱情 / 剧情",
     summary: "建斌与小慧七年之痒，在地铁里彼此隐瞒失业与动摇。石衡潭写现代人的病症——渴望真实又留恋虚假，不敢裸露在真实的沙滩上。",
     reviews: [
       {
@@ -5252,7 +5253,7 @@ const FILMS = [
     year: 2008,
     director: "王竞",
     country: "中国",
-    genre: "剧情/喜剧",
+    genre: "剧情 / 喜剧",
     summary: "装修队长、外科医生、中学校长，一年到头都在为回家过年奔忙。石衡潭由团圆饭想到天上的筵席——人间筵席终要散去，当赴那永不离散的盛筵。",
     reviews: [
       {
@@ -5271,7 +5272,7 @@ const FILMS = [
     year: 2004,
     director: "徐静蕾",
     country: "中国",
-    genre: "爱情/剧情",
+    genre: "爱情 / 剧情",
     summary: "一封陌生女人的绝笔信，道尽一生无人知晓的暗恋。石衡潭诊断现代人的孤独——没有连接到生命的真正源头，人便在自恋与欲望中各自孤单。",
     reviews: [
       {
@@ -5290,7 +5291,7 @@ const FILMS = [
     year: 2006,
     director: "鄢泼",
     country: "中国",
-    genre: "爱情/剧情",
+    genre: "爱情 / 剧情",
     summary: "都市女子文静在失恋的疼痛中把爱情当止痛药。石衡潭写道——她没有在人性和爱情的尽头看到新的希望；所见的盼望不是盼望。",
     reviews: [
       {
@@ -5309,7 +5310,7 @@ const FILMS = [
     year: 2004,
     director: "梅尔·吉布森 Mel Gibson",
     country: "美国",
-    genre: "宗教/剧情",
+    genre: "宗教 / 剧情",
     summary: "梅尔·吉布森以近乎残酷的写实重现基督受难的最后十二小时。翼报殷颖聚焦于“血”——人若不流血，罪就不能赦免；每一滴鲜血都在聚焦人类的罪孽。",
     reviews: [
       {
@@ -5327,8 +5328,8 @@ const FILMS = [
     titleEn: "Joyeux Noël",
     year: 2005,
     director: "克里斯蒂安·卡里翁 Christian Carion",
-    country: "法国/德国/英国",
-    genre: "战争/剧情/历史",
+    country: "法国 / 德国 / 英国",
+    genre: "战争 / 剧情 / 历史",
     summary: "1914年平安夜，西线战壕里的德、法、苏格兰士兵放下枪支同唱圣诞颂歌。翼报作者梵写道——圣诞带给人平安与盼望，因为神派独生子来到世间。",
     reviews: [
       {
@@ -5347,7 +5348,7 @@ const FILMS = [
     year: 1976,
     director: "丁善玺 Ting Shan-hsi",
     country: "中国台湾",
-    genre: "战争/历史",
+    genre: "战争 / 历史",
     summary: "1937年四行仓库，谢晋元率八百壮士死守孤楼，杨惠敏泳渡送旗。亲历那个年代的余卓雄含泪回忆——在公义面前先牺牲亲情，去赢取永久的欢聚。",
     reviews: [
       {
@@ -5366,7 +5367,7 @@ const FILMS = [
     year: 1981,
     director: "休·赫德森 Hugh Hudson",
     country: "英国",
-    genre: "传记/运动/剧情",
+    genre: "传记 / 运动 / 剧情",
     summary: "1924年巴黎奥运，苏格兰飞人李爱锐为守主日弃赛百米、终夺四百米金牌。林向阳记下他的名言——“神让我跑得快，我赛跑是要讨祂的喜悦。”",
     reviews: [
       {

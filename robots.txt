@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /book/
+Disallow: /.claude/
+
+Sitemap: https://daoying.org/sitemap.xml

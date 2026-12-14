@@ -1,13 +1,13 @@
 # Skill: 查找基督教电影评论文章
 
 > 面向 agent 的策略手册。用于为 `data.js` 持续发现可公开访问的基督教电影评论全文，并按规范收录。
-> 配套工具脚本：[find_articles.py](file:///workspace/films/find_articles.py)
+> 配套工具脚本：[find_articles.py](find_articles.py)
 
 ## 何时使用
 
 - 用户说"继续寻找""再找一些""扩充影评"等，且当前目标是丰富本站影评库时。
 - 需要为已有电影补充第二条评论，或为未收录电影新增条目时。
-- 部署前核对 `EXISTING_FILMS` 与 `data.js` 是否同步时。
+- 部署前核对 `data.js` 完整性与去重时。
 
 ## 核心方法论：从书到文章到全文站
 
@@ -40,9 +40,11 @@
 |---|---|---|---|---|
 | `qihongwei` | 齐宏伟 | 《牛人看电影·齐宏伟篇》(2018) + 《寻找感动力》(2020) | 35 + 25 | 基本无免费在线全文，仅付费电子书；以豆瓣图书页作引用 |
 | `shihengtan` | 石衡潭 | 《光影中的信望爱》(2013) + 《电影之于人生二集》 | ~40 + ~30 | 翼报有大量全文；基督时报有部分转载 |
-| `wangshuya` | 王书亚 | 《天堂沉默了半小时》(2008) | ~30 | 新浪/搜狐/百拇有部分全文；目录约220部推荐电影 |
+| `wangshuya` | 王书亚 | 《天堂沉默了半小时》(2008) + 《我有平安如江河》(2009) | ~30 + … | 新浪/搜狐/百拇有部分全文；目录约220部推荐电影 |
 | `liuxiaofeng` | 刘小枫 | 《拯救与逍遥》 | — | 非影评集，学界讨论坐标，仅书籍引用 |
 | `christiantimes` | 基督时报 | 福音影评专栏（多作者） | — | 王新毅、肖朋、沐风、李道南、溪君、絮语、李纯、吴晏、李哈拿、王璐德等 |
+| `ebaomonthly` | 翼报 | 艺文走廊 / 谈天说地 / 书香阵阵 | — | 除石衡潭外，殷颖、林向阳、余卓雄、杜嘉、李浩、梵等作者的影评 |
+| `daoying` | 道影 | 本站原创影评 | 在线连载 | 由 `.claude/skills/write-film-review` 撰写，登记于 `originals.js` |
 
 ## 搜索策略（按优先级）
 
@@ -92,8 +94,6 @@
 4. **记录四元组**：电影名 / 文章标题 / URL / 摘录。
 5. **去重检查**：对照下方去重清单，避免重复收录。
 
-> 持久化提示：子代理 Task 中 WebFetch 的大文件输出存于 `/tmp/trae/toolcall-output/`，但在主会话中**不可跨上下文访问**。子代理应直接在返回结果中带回标题+摘录，不要依赖主会话去读临时文件。
-
 ## 收录规范（写入 data.js）
 
 ### 新电影条目
@@ -127,32 +127,31 @@
 ### 作者条目
 
 - 新作者（如基督时报的独立作者）需在 `AUTHORS` 数组新增条目，含 `id`/`name`/`title`/`field`/`bio`/`works`/`source`。
-- 基督时报的多作者统一归到 `christiantimes` 平台条目下，`bio` 中列出作者群。
+- 基督时报的多作者统一归到 `christiantimes` 平台条目下，`bio` 中列出作者群；翼报多作者归到 `ebaomonthly` 下。
 
 ## 去重检查清单
 
 每次添加前：
 
-1. 运行 `node -e "..."` 在沙箱中 eval `data.js`，打印 `FILMS.length` 和所有 `id`/`title`，确认无重复。
-2. 对照 `find_articles.py` 的 `EXISTING_FILMS` 列表，确认新片名不在其中。
+1. 运行下方 Node 验证片段 eval `data.js`，打印 `FILMS.length` 和所有重复 `id`/`title`，确认无重复。
+2. 确认新片名与对应 `id` 不在已有条目中（`find_articles.py` 现已直接从 `data.js` 动态读取 `EXISTING_FILMS`）。
 3. 同一电影已有同一作者评论时，确认是不同文章（不同 `source`）才追加。
-4. 历史已修复的重复：`窃听风暴`（`qieting-fengbao` 与 `jianyuzhe` 重复，保留 `jianyuzhe`）、`致青春`（`zhi-qing-chun` 与 `zhiqingchun` 重复，保留 `zhiqingchun`）。
+4. 历史已修复的重复：`窃听风暴`（`qieting-fengbao` 与 `jianyuzhe` 重复，保留 `jianyuzhe`）、`致青春`（`zhi-qing-chun` 与 `zhiqingchun` 重复，保留 `zhiqingchun`）；另有同名不同年代翻拍（如 `beican-shijie` 2012 与 `beican-shijie-2026` 2026），需用年份后缀区分 `id`。
 
 ## 同步与部署
 
 收录完成后：
 
-1. **更新 `find_articles.py` 的 `EXISTING_FILMS`**，加入新电影标题，保持与 `data.js` 同步。
-2. **语法验证**：`node -e` 沙箱 eval，确认 `FILMS`/`AUTHORS` 完整、无重复。
-3. **部署**：`python3 deploy-films.py`（需先 `pip install pexpect`，每个新终端会话都要重装）→ surge.sh。
-4. **GitHub**：`git add films/ && git commit && git push`。
+1. **无需手改 `find_articles.py`**：`EXISTING_FILMS` 会在运行时直接读取根目录 `data.js`。
+2. **语法验证**：运行下方 Node 片段确认 `FILMS`/`AUTHORS` 完整、无重复。
+3. **静态页与站点地图**：若有联动变动，运行 `python3 build_review_pages.py` 同步 `review/*.html` 与 `sitemap.xml`。
+4. **GitHub 与 Surge 部署**：提交推送到 `main`（或通过 PR 合并）以触发 GitHub Pages（`daoying.org`）；若需同步大陆镜像 `daoying.surge.sh`，按 `README.md` "部署"一节的 Surge 流程执行。
 
 ## 常见坑
 
-- **pexpect 每个新终端会话都丢失**：`python3 -m pip install --quiet pexpect` 重装。
 - **基督时报间歇性连接中断**：用 WebSearch `site:` 快照代替直连。
 - **翼报 searchebao.php 偶尔 404**：改用搜索引擎 `site:ebaomonthly.com`。
-- **临时文件不可跨上下文**：子代理必须把摘录写进返回结果，不要只存临时文件。
+- **子代理结果需直接带回**：子代理必须在返回结果中带上标题与摘录，不要依赖跨上下文临时文件。
 - **王书亚/齐宏伟多数篇目无免费在线全文**：不要浪费时间反复搜，以豆瓣图书页作书籍引用即可，把精力集中在翼报和基督时报两座全文矿。
 
 ## 验证用 Node 片段
@@ -161,17 +160,17 @@
 node -e '
 const fs = require("fs");
 const vm = require("vm");
-const code = fs.readFileSync("films/data.js","utf8");
+const code = fs.readFileSync("data.js", "utf8");
 const ctx = { window: {} };
-vm.runInNewContext(code, ctx);
-const films = ctx.window.FILMS;
+vm.runInNewContext(code + "\n;globalThis.__d = { AUTHORS, FILMS };", ctx);
+const films = ctx.__d.FILMS;
 const ids = films.map(f => f.id);
-const dupIds = ids.filter((id,i) => ids.indexOf(id) !== i);
+const dupIds = ids.filter((id, i) => ids.indexOf(id) !== i);
 const titles = films.map(f => f.title);
-const dupTitles = titles.filter((t,i) => titles.indexOf(t) !== i);
+const dupTitles = titles.filter((t, i) => titles.indexOf(t) !== i);
 const withFullText = films.filter(f => f.reviews.some(r => r.excerpt)).length;
 console.log("FILMS count:", films.length);
-console.log("AUTHORS count:", ctx.window.AUTHORS.length);
+console.log("AUTHORS count:", ctx.__d.AUTHORS.length);
 console.log("Duplicate ids:", dupIds);
 console.log("Duplicate titles:", dupTitles);
 console.log("Films with full-text excerpts:", withFullText);
