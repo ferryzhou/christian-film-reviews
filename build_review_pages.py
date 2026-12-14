@@ -24,6 +24,7 @@ OUT_DIR = os.path.join(ROOT, "review")
 def load_films():
     """从 data.js 提取每部影片的元信息（够静态页用即可）。"""
     src = open(os.path.join(ROOT, "data.js"), encoding="utf-8").read()
+    src = src[src.index("const FILMS"):]
     films = {}
     for m in re.finditer(r'\{\s*id:\s*"([\w-]+)"(.*?)\n  \}', src, re.S):
         fid, body = m.group(1), m.group(2)
@@ -181,8 +182,9 @@ def main():
         first_para = next((b.strip() for b in re.split(r"\n{2,}", body)
                            if b.strip() and not b.strip().startswith(("#", "!["))), "")
         sub = " · ".join(x for x in [film["titleEn"], film["year"], film["director"]] if x)
-        # 分享卡片副标题用站内卡片上的剧情简介；无简介时退回正文首段
-        desc = html.escape(f"《{film['title']}》：{film['summary']}" if film["summary"] else f"《{film['title']}》（{sub}）本站原创影评：{first_para[:90]}…", quote=True)
+        # 分享卡片副标题优先用注册表单篇简介（系列子篇），其次用影片简介，无简介时退回正文首段
+        summary_text = meta.get("blurb") or film["summary"]
+        desc = html.escape(f"《{film['title']}》：{summary_text}" if summary_text else f"《{film['title']}》（{sub}）本站原创影评：{first_para[:90]}…", quote=True)
         url = f"{SITE_URL}/review/{rid}.html"
         og_image = ""
         if posters.get(fid):
@@ -209,7 +211,39 @@ def main():
         out = os.path.join(OUT_DIR, f"{rid}.html")
         open(out, "w", encoding="utf-8").write(page)
         print(f"生成 review/{rid}.html")
+    for fn in sorted(os.listdir(OUT_DIR)):
+        if fn.endswith(".html") and fn[:-5] not in registry:
+            os.remove(os.path.join(OUT_DIR, fn))
+            print(f"移除过期静态页 review/{fn}")
+    if SITE_URL.rstrip("/") == "https://daoying.org":
+        write_sitemap(registry)
     print(f"完成，共 {len(registry)} 篇。")
+
+
+def write_sitemap(registry):
+    """生成根目录 sitemap.xml（仅在主站域名下生成，避免镜像构建覆盖）。"""
+    base = SITE_URL.rstrip("/")
+    urls = [
+        (f"{base}/", ""),
+        (f"{base}/originals.html", ""),
+        (f"{base}/books.html", ""),
+    ]
+    for rid, meta in registry.items():
+        urls.append((f"{base}/review/{rid}.html", meta.get("date", "")))
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for loc, lastmod in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{html.escape(loc)}</loc>")
+        if lastmod:
+            lines.append(f"    <lastmod>{html.escape(lastmod)}</lastmod>")
+        lines.append("  </url>")
+    lines.append("</urlset>")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"生成 sitemap.xml（{len(urls)} 个链接）")
 
 
 if __name__ == "__main__":

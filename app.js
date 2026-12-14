@@ -7,11 +7,6 @@ function getAuthor(id) {
   return AUTHORS.find(a => a.id === id);
 }
 function filmsByAuthor(authorId) {
-  if (authorId === "daoying") {
-    // 道影：本站原创影评的署名，按发表日期倒序
-    return FILMS.filter(f => getOriginal(f.id))
-      .sort((a, b) => (getOriginal(b.id).date || "").localeCompare(getOriginal(a.id).date || ""));
-  }
   return FILMS.filter(f => f.reviews.some(r => r.authorId === authorId));
 }
 function getFilm(id) {
@@ -316,7 +311,11 @@ function renderAuthor() {
         .filter(f => f.id)
         .sort((a, b) => (b._o.date || "").localeCompare(a._o.date || "") || (a._o.part || 0) - (b._o.part || 0))
     : filmsByAuthor(id);
-  setMetaDescription(`${author.name}（${author.title}）的影评导读：共评过 ${films.length} 部电影。研究领域：${author.field}。`);
+  setMetaDescription(
+    id === "daoying"
+      ? `${author.name}（${author.title}）：共 ${films.length} 篇原创影评。${author.field}。`
+      : `${author.name}（${author.title}）的影评导读：共评过 ${films.length} 部电影。研究领域：${author.field}。`
+  );
   const content = $("#author-content");
   content.innerHTML = `
     <div class="container">
@@ -339,13 +338,21 @@ function renderAuthor() {
           <p>${author.bio}</p>
         </div>
         <div class="author-works reveal reveal-2">
-          <h3>代表影评文集</h3>
-          ${author.works.map(w => `
+          ${author.works.length ? `
+            <h3>代表影评文集</h3>
+            ${author.works.map(w => `
+              <div class="work-item">
+                <div class="wt">${id === "daoying" && author.source ? `<a href="${author.source}">《${w.title}》 →</a>` : `《${w.title}》`}</div>
+                <div class="wm">${w.publisher ? w.publisher + " · " : ""}${w.year}${w.count ? " · " + w.count + " 篇" : ""}</div>
+              </div>
+            `).join("")}
+          ` : `
+            <h3>刊载平台</h3>
             <div class="work-item">
-              <div class="wt">《${w.title}》</div>
-              <div class="wm">${w.publisher ? w.publisher + " · " : ""}${w.year}${w.count ? " · " + w.count + " 篇" : ""}</div>
+              <div class="wt">${author.name}${author.penName ? " · " + author.penName : ""}</div>
+              <div class="wm">${author.source ? `<a href="${author.source}" target="_blank" rel="noopener">${author.source.replace(/^https?:\/\//, "").replace(/\/$/, "")} →</a>` : author.title}</div>
             </div>
-          `).join("")}
+          `}
         </div>
       </div>
 
@@ -365,8 +372,8 @@ function renderAuthor() {
                 : `<div class="card-poster card-poster-empty">✦</div>`}
               <div class="info">
                 <div class="title">${o ? o.title : f.title}</div>
-                <div class="meta">${o ? `《${f.title}》 · ${[f.year, f.director].filter(Boolean).join(" · ")}` : [f.year, f.director].filter(Boolean).join(" · ")}</div>
-                <div class="blurb">${f.summary}</div>
+                <div class="meta">${o ? `《${f.title}》${o.partLabel ? " · " + o.partLabel : ""} · ${[f.year, f.director].filter(Boolean).join(" · ")}` : [f.year, f.director].filter(Boolean).join(" · ")}</div>
+                <div class="blurb">${(o && o.blurb) || f.summary}</div>
                 <div class="reviewers">${o ? `<span class="orig-flag">✦ ${o.date}</span> · ${o.style} · 道影` : `评 · ${[...new Set(f.reviews.map(r => getAuthor(r.authorId)?.name).filter(Boolean))].join(" / ")}`}</div>
               </div>
             </a>
@@ -387,7 +394,8 @@ function renderFilm() {
     return;
   }
   document.title = `${film.title} — 光影与信仰`;
-  setMetaDescription(`${film.title}（${film.titleEn}，${film.year}）影评导读。${film.summary.slice(0, 120)}…`);
+  const filmMeta = [film.titleEn, film.year].filter(Boolean).join("，");
+  setMetaDescription(`${film.title}${filmMeta ? `（${filmMeta}）` : ""}影评导读。${film.summary.slice(0, 120)}…`);
 
   const content = $("#film-content");
   const authorById = id_ => AUTHORS.find(a => a.id === id_);
@@ -436,6 +444,7 @@ function renderFilm() {
         </a>`).join("")}
       </section>` : ""}
 
+      ${reviews.length ? `
       <section class="reviews-block reveal reveal-3">
         <h2>评论出处</h2>
         ${reviews.map(r => {
@@ -455,7 +464,8 @@ function renderFilm() {
         <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--muted);line-height:1.7">
           本站为导读索引，不搬运原文。带摘录的条目来自作者公开网络文章，引用范围符合合理使用原则，点击"前往原文"阅读完整文章；其余条目为作者影评文集中的章节，点击"查看书籍"跳转豆瓣图书条目。页面中的电影海报为低分辨率缩略图，仅用于标识所评影片，版权归属各制片方；如权利方提出异议，本站将及时移除。
         </p>
-      </section>
+      </section>` : (typeof POSTERS !== "undefined" && POSTERS[film.id] ? `
+      <p class="poster-note">页面中的电影海报为低分辨率缩略图，仅用于标识所评影片，版权归属各制片方；如权利方提出异议，本站将及时移除。</p>` : "")}
     </div>
   `;
 }
@@ -499,7 +509,7 @@ function mdToHtml(md) {
 }
 
 function renderReview() {
-  injectChrome("films");
+  injectChrome("originals");
   const content = $("#review-content");
   const id = (getParam("id") || "").replace(/[^a-z0-9-]/g, "");
   const orig = typeof ORIGINALS !== "undefined" ? ORIGINALS[id] : undefined;
@@ -523,7 +533,8 @@ function renderReview() {
       document.title = `${title} — 光影与信仰`;
       const firstPara = body.split(/\n{2,}/).map(b => b.trim()).find(b => b && !b.startsWith("#") && !b.startsWith("![")) || "";
       const bodyHtml = mdToHtml(body);
-      setMetaDescription(film.summary ? `《${film.title}》：${film.summary}` : `《${film.title}》本站原创影评：${firstPara.slice(0, 110)}…`);
+      const summaryText = orig.blurb || film.summary;
+      setMetaDescription(summaryText ? `《${film.title}》：${summaryText}` : `《${film.title}》本站原创影评：${firstPara.slice(0, 110)}…`);
       content.innerHTML = `
         <div class="container">
           <a href="film.html?id=${film.id}" class="back-link">← 《${film.title}》</a>
