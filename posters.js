@@ -14,6 +14,7 @@ const POSTERS = {
 "baojun-fenchenglu": "baojun-fenchenglu.jpg",
 "baoni-pingan": "baoni-pingan.jpg",
 "beican-shijie": "beican-shijie.jpg",
+"beican-shijie-2026": "beican-shijie-2026.jpg",
 "beijing-yushang-xiyatu": "beijing-yushang-xiyatu.jpg",
 "beishang-niliu-chenghe": "beishang-niliu-chenghe.jpg",
 "benneng-fanying": "benneng-fanying.jpg",
