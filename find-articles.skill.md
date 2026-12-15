@@ -145,7 +145,7 @@
 1. **无需手改 `find_articles.py`**：`EXISTING_FILMS` 会在运行时直接读取根目录 `data.js`。
 2. **语法验证**：运行下方 Node 片段确认 `FILMS`/`AUTHORS` 完整、无重复。
 3. **静态页与站点地图**：若有联动变动，运行 `python3 build_review_pages.py` 同步 `review/*.html` 与 `sitemap.xml`。
-4. **GitHub 与 Surge 部署**：提交推送到 `main`（或通过 PR 合并）以触发 GitHub Pages（`daoying.org`）；若需同步大陆镜像 `daoying.surge.sh`，按 `README.md` "部署"一节的 Surge 流程执行。
+4. **部署**：提交推送到 `main`（或通过 PR 合并）即可自动发布到 GitHub Pages（`daoying.org`）。
 
 ## 常见坑
 
