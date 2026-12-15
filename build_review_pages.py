@@ -17,9 +17,7 @@ import html, os, re
 from publish_wordpress import load_registry, load_posters, parse_front_matter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-# 生成到别的部署域（如 surge 镜像）时用环境变量覆盖：
-#   SITE_URL=https://daoying.surge.sh python3 build_review_pages.py
-SITE_URL = os.environ.get("SITE_URL", "https://daoying.org")
+SITE_URL = "https://daoying.org"
 OUT_DIR = os.path.join(ROOT, "review")
 
 
@@ -220,14 +218,13 @@ def main():
         if fn.endswith(".html") and fn[:-5] not in registry:
             os.remove(os.path.join(OUT_DIR, fn))
             print(f"移除过期静态页 review/{fn}")
-    if SITE_URL.rstrip("/") == "https://daoying.org":
-        write_sitemap(registry)
-        write_rss(registry, films)
+    write_sitemap(registry)
+    write_rss(registry, films)
     print(f"完成，共 {len(registry)} 篇。")
 
 
 def write_sitemap(registry):
-    """生成根目录 sitemap.xml（仅在主站域名下生成，避免镜像构建覆盖）。"""
+    """生成根目录 sitemap.xml。"""
     base = SITE_URL.rstrip("/")
     urls = [
         (f"{base}/", ""),
@@ -253,7 +250,7 @@ def write_sitemap(registry):
 
 
 def write_rss(registry, films):
-    """生成根目录 feed.xml（RSS 2.0，仅在主站域名下生成）。"""
+    """生成根目录 feed.xml（RSS 2.0）。"""
     base = SITE_URL.rstrip("/")
     tz = timezone(timedelta(hours=8))
 
