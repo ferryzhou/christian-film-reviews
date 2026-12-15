@@ -93,11 +93,11 @@ function injectChrome(activePage) {
   loadVisitorCounter();
 }
 
-// ========= 访问统计（不蒜子，大陆可访问，无需注册）=========
+// ========= 访问统计（Vercount，兼容不蒜子标签，无需注册）=========
 function loadVisitorCounter() {
   const s = document.createElement("script");
-  s.async = true;
-  s.src = "https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js";
+  s.defer = true;
+  s.src = "https://events.vercount.one/js";
   document.body.appendChild(s);
 }
 
@@ -273,7 +273,7 @@ function renderOriginals() {
         <span class="count">共 ${items.length} 篇 · 最新在前</span>
       </div>
       <p style="margin-bottom:2rem;font-size:0.9rem;color:var(--ink-dim);line-height:1.8">
-        本站原创影评，署名<a href="author.html?id=daoying">道影</a>，取"以道观影"之意：以基督信仰的眼光进入电影的叙事与细节。所引圣经经文均采用和合本。
+        本站原创影评，署名<a href="author.html?id=daoying">道影</a>，取"以道观影"之意：以基督信仰的眼光进入电影的叙事与细节。所引圣经经文均采用和合本 · <a href="feed.xml">RSS 订阅</a>。
       </p>
       <div class="featured-row">
         ${items.map((x, i) => `
@@ -462,10 +462,10 @@ function renderFilm() {
           `;
         }).join("")}
         <p style="margin-top:1.5rem;font-size:0.8rem;color:var(--muted);line-height:1.7">
-          本站为导读索引，不搬运原文。带摘录的条目来自作者公开网络文章，引用范围符合合理使用原则，点击"前往原文"阅读完整文章；其余条目为作者影评文集中的章节，点击"查看书籍"跳转豆瓣图书条目。页面中的电影海报为低分辨率缩略图，仅用于标识所评影片，版权归属各制片方；如权利方提出异议，本站将及时移除。
+          本站为导读索引，不搬运原文。带摘录的条目来自作者公开网络文章，引用范围符合合理使用原则，点击"前往原文"阅读完整文章；其余条目为作者影评文集中的章节，点击"查看书籍"跳转豆瓣图书条目。页面中的电影海报为低分辨率缩略图，仅用于标识所评影片，版权归属各制片方；如权利方提出异议，请<a href="https://github.com/ferryzhou/christian-film-reviews/issues" target="_blank" rel="noopener">通过 GitHub Issues 联系我们</a>，本站将及时移除。
         </p>
       </section>` : (typeof POSTERS !== "undefined" && POSTERS[film.id] ? `
-      <p class="poster-note">页面中的电影海报为低分辨率缩略图，仅用于标识所评影片，版权归属各制片方；如权利方提出异议，本站将及时移除。</p>` : "")}
+      <p class="poster-note">页面中的电影海报为低分辨率缩略图，仅用于标识所评影片，版权归属各制片方；如权利方提出异议，请<a href="https://github.com/ferryzhou/christian-film-reviews/issues" target="_blank" rel="noopener">通过 GitHub Issues 联系我们</a>，本站将及时移除。</p>` : "")}
     </div>
   `;
 }
@@ -561,9 +561,9 @@ function renderReview() {
             ${seriesNavHtml(id)}
             <div class="review-footnote">
               本文为"光影与信仰"原创影评，以基督信仰的眼光读电影。所引圣经经文采用和合本。
-              ${bodyHtml.includes("<figure>") ? "文中配图为低分辨率剧照或取景地照片，仅作评论配图（合理使用），版权归属见各图注；如权利方提出异议，本站将及时移除。" : ""}
+              ${bodyHtml.includes("<figure>") ? '文中配图为低分辨率剧照或取景地照片，仅作评论配图（合理使用），版权归属见各图注；如权利方提出异议，请<a href="https://github.com/ferryzhou/christian-film-reviews/issues" target="_blank" rel="noopener">联系我们</a>，本站将及时移除。' : ""}
               欢迎链接分享；转载请注明出处。
-              <a href="film.html?id=${film.id}">← 返回《${film.title}》影片页</a>
+              <a class="footnote-back" href="film.html?id=${film.id}">← 返回《${film.title}》影片页</a>
             </div>
           </article>
         </div>

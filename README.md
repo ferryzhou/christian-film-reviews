@@ -20,7 +20,7 @@
 | `review.html` | 本站影评阅读页（`?id=<filmId>`）：优先跳转静态页，缺失时运行时渲染 `original-reviews/<filmId>.md` |
 | `review/<filmId>.html` | 预渲染的静态影评页（`build_review_pages.py` 生成）：自带 og meta 与 `sitemap.xml`，供微信等分享爬虫抓取标题/描述/海报；站内入口指向此处，`review.html?id=` 旧链接仍可用 |
 | `404.html` | 自定义 404 页面（路径容错引导回站内入口） |
-| `sitemap.xml` / `robots.txt` | 站点地图（`build_review_pages.py` 自动维护）与爬虫索引说明 |
+| `sitemap.xml` / `feed.xml` / `robots.txt` | 站点地图、本站影评 RSS 订阅（`build_review_pages.py` 自动维护）与爬虫索引说明 |
 | `data.js` | 全部数据：`AUTHORS` 与 `FILMS` 两个数组 |
 | `posters.js` / `posters/` | 低分辨率电影海报索引与缩略图（合理使用，仅作影片标识） |
 | `app.js` | 渲染逻辑：按 `<body data-page>` 路由到对应页面的渲染函数 |

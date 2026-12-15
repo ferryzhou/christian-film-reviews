@@ -774,9 +774,11 @@ footer .mono {
   line-height: 1.9;
 }
 .review-article .review-footnote a {
+  color: var(--gold);
+}
+.review-article .review-footnote a.footnote-back {
   display: block;
   margin-top: 0.8rem;
-  color: var(--gold);
 }
 
 /* 系列影评导航 */

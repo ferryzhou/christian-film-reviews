@@ -10,6 +10,8 @@
 review.html?id=xx 旧链接保持可用，站内入口链接指向静态页。
 """
 
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 import html, os, re
 
 from publish_wordpress import load_registry, load_posters, parse_front_matter
@@ -91,6 +93,7 @@ PAGE = """<!DOCTYPE html>
   <meta property="og:description" content="{desc}" />
   <meta property="og:url" content="{url}" />
 {og_image}  <link rel="canonical" href="{url}" />
+  <link rel="alternate" type="application/rss+xml" title="光影与信仰 · 本站影评" href="{site_url}/feed.xml" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='16' y='24' font-size='24' text-anchor='middle' fill='%239a7320'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -130,7 +133,7 @@ PAGE = """<!DOCTYPE html>
 {series_nav}        <div class="review-footnote">
           本文为"光影与信仰"原创影评，以基督信仰的眼光读电影。所引圣经经文采用和合本。
           {figure_note}欢迎链接分享；转载请注明出处。
-          <a href="../film.html?id={fid}">← 返回《{film}》影片页</a>
+          <a class="footnote-back" href="../film.html?id={fid}">← 返回《{film}》影片页</a>
         </div>
       </article>
     </div>
@@ -142,7 +145,7 @@ PAGE = """<!DOCTYPE html>
       <span class="mono" id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> · 浏览 <span id="busuanzi_value_site_pv"></span></span>
     </div>
   </footer>
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <script defer src="https://events.vercount.one/js"></script>
 </body>
 </html>
 """
@@ -195,13 +198,15 @@ def main():
             poster_tag = (f'<img class="review-poster" src="../posters/{posters[fid]}" '
                           f'alt="《{esc(film["title"])}》海报（低分辨率，仅作影片标识）" />\n        ')
         body_html = md_to_html(body)
-        figure_note = ("文中配图为低分辨率剧照或取景地照片，仅作评论配图（合理使用），版权归属见各图注；"
-                       "如权利方提出异议，本站将及时移除。\n          " if "<figure>" in body_html else "")
+        figure_note = ('文中配图为低分辨率剧照或取景地照片，仅作评论配图（合理使用），版权归属见各图注；'
+                       '如权利方提出异议，请<a href="https://github.com/ferryzhou/christian-film-reviews/issues" target="_blank" rel="noopener">联系我们</a>，本站将及时移除。\n          '
+                       if "<figure>" in body_html else "")
         meta_line = " · ".join(x for x in [film["year"], film["director"],
                                            fm.get("style") or meta.get("style"),
                                            fm.get("date") or meta.get("date")] if x)
         page = PAGE.format(
             title=esc(title), desc=desc, url=url, og_image=og_image, fid=fid,
+            site_url=SITE_URL.rstrip("/"),
             film=esc(film["title"]),
             en_suffix=f" · {esc(film['titleEn'])}" if film["titleEn"] else "",
             poster_tag=poster_tag, meta_line=esc(meta_line),
@@ -217,6 +222,7 @@ def main():
             print(f"移除过期静态页 review/{fn}")
     if SITE_URL.rstrip("/") == "https://daoying.org":
         write_sitemap(registry)
+        write_rss(registry, films)
     print(f"完成，共 {len(registry)} 篇。")
 
 
@@ -244,6 +250,56 @@ def write_sitemap(registry):
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     print(f"生成 sitemap.xml（{len(urls)} 个链接）")
+
+
+def write_rss(registry, films):
+    """生成根目录 feed.xml（RSS 2.0，仅在主站域名下生成）。"""
+    base = SITE_URL.rstrip("/")
+    tz = timezone(timedelta(hours=8))
+
+    def rfc2822(date_str):
+        dt = (datetime.strptime(date_str, "%Y-%m-%d").replace(hour=12, tzinfo=tz)
+              if date_str else datetime.now(tz))
+        return format_datetime(dt)
+
+    items = sorted(registry.items(), key=lambda kv: kv[1].get("part", 0))
+    items.sort(key=lambda kv: kv[1].get("date", ""), reverse=True)
+    last_build = rfc2822(items[0][1].get("date", "")) if items else format_datetime(datetime.now(tz))
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">',
+        "  <channel>",
+        "    <title>光影与信仰 · 本站影评</title>",
+        f"    <link>{html.escape(base + '/originals.html')}</link>",
+        f'    <atom:link href="{html.escape(base + "/feed.xml")}" rel="self" type="application/rss+xml" />',
+        "    <description>光影与信仰原创基督信仰影评（署名：道影）：以基督信仰的眼光进入电影的叙事与细节。</description>",
+        "    <language>zh-CN</language>",
+        f"    <lastBuildDate>{last_build}</lastBuildDate>",
+    ]
+    for rid, meta in items:
+        fid = meta.get("filmId", rid)
+        film = films.get(fid)
+        if not film:
+            continue
+        part_suffix = f" · {meta['partLabel']}" if meta.get("partLabel") else ""
+        item_title = f"{meta['title']}（《{film['title']}》{part_suffix}）"
+        link = f"{base}/review/{rid}.html"
+        desc_text = f"《{film['title']}》：{meta.get('blurb') or film['summary']}"
+        lines.extend([
+            "    <item>",
+            f"      <title>{html.escape(item_title)}</title>",
+            f"      <link>{html.escape(link)}</link>",
+            f'      <guid isPermaLink="true">{html.escape(link)}</guid>',
+            f"      <pubDate>{rfc2822(meta.get('date', ''))}</pubDate>",
+            "      <dc:creator>道影</dc:creator>",
+            f"      <description>{html.escape(desc_text)}</description>",
+            "    </item>",
+        ])
+    lines.extend(["  </channel>", "</rss>"])
+    with open(os.path.join(ROOT, "feed.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"生成 feed.xml（{len(items)} 篇文章）")
 
 
 if __name__ == "__main__":
