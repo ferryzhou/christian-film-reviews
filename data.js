@@ -212,6 +212,17 @@ const FILMS = [
     ]
   },
   {
+    id: "huanyinglai-longcanguan",
+    title: "欢迎来龙餐馆",
+    titleEn: "Once Upon a Time in the Middle East",
+    year: 2026,
+    director: "文牧野",
+    country: "中国大陆",
+    genre: "剧情 / 战争",
+    summary: "东北厨师徐福为还债远赴巴格达中餐馆掌勺，却在二〇〇三年伊拉克战火中与经理马俊生、老板扎伊德、美军士兵托尼及战争孤儿赛夫的命运交织在一起，在灶火与硝烟之间守护一碗热饭与二十三个孩子的生路。",
+    reviews: []
+  },
+  {
     id: "beican-shijie-2026",
     title: "悲惨世界",
     titleEn: "Les Misérables",
