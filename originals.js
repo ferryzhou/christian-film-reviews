@@ -162,6 +162,11 @@ const ORIGINALS = {
     part: 2,
     partLabel: "关系与和好篇",
     blurb: "同样出身贫苦的沙威与冉·阿让，为何隔着一条塞纳河的生死？破碎的人与人关系才是最悲惨的事，而基督来叫人与神和好、彼此和好。"
+  },
+  "huanyinglai-longcanguan": {
+    title: "好好吃饭，比啥都强",
+    style: "文学随笔式",
+    date: "2026-12-22"
   }
 };
 

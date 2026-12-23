@@ -77,6 +77,7 @@ const POSTERS = {
 "heian-qishi": "heian-qishi.jpg",
 "heibang-baotu": "heibang-baotu.jpg",
 "huangshi-de-haizi": "huangshi-de-haizi.jpg",
+"huanyinglai-longcanguan": "huanyinglai-longcanguan.jpg",
 "huapi": "huapi.jpg",
 "huapi2": "huapi2.jpg",
 "huiguniang": "huiguniang.jpg",
