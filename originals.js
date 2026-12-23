@@ -167,6 +167,11 @@ const ORIGINALS = {
     title: "好好吃饭，比啥都强",
     style: "文学随笔式",
     date: "2026-12-22"
+  },
+  "gongyuan-yuannian": {
+    title: "你所惧怕的，正是他",
+    style: "文学随笔式",
+    date: "2026-12-23"
   }
 };
 

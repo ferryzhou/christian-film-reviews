@@ -212,6 +212,17 @@ const FILMS = [
     ]
   },
   {
+    id: "gongyuan-yuannian",
+    title: "公元元年",
+    titleEn: "Zero A.D.: The Birth of Christ",
+    year: 2026,
+    director: "亚历杭德罗·蒙特维尔德",
+    country: "美国",
+    genre: "剧情 / 历史",
+    summary: "以马太福音中伯利恒的降生与屠婴之夜为背景，将马利亚与约瑟护子逃往埃及的隐秘救恩，与大希律王及其长子安提帕特在权力与惧怕中的灵魂挣扎并置，叩问人心究竟要侍奉哪一位王。",
+    reviews: []
+  },
+  {
     id: "huanyinglai-longcanguan",
     title: "欢迎来龙餐馆",
     titleEn: "Once Upon a Time in the Middle East",
