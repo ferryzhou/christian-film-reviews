@@ -67,6 +67,7 @@ const POSTERS = {
 "gongfu-xiongmao": "gongfu-xiongmao.jpg",
 "gongfu-xiongmao2": "gongfu-xiongmao2.jpg",
 "gongfu-xiongmao3": "gongfu-xiongmao3.jpg",
+"gongyuan-yuannian": "gongyuan-yuannian.jpg",
 "guilai": "guilai.jpg",
 "guzhu-yizhi": "guzhu-yizhi.jpg",
 "haidi-yu-yeye": "haidi-yu-yeye.jpg",
