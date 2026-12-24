@@ -176,7 +176,21 @@ const ORIGINALS = {
   "keneng-de-ai": {
     title: "我在试着爱他们",
     style: "文学随笔式",
-    date: "2026-12-24"
+    date: "2026-12-24",
+    series: "《可能的爱》系列",
+    part: 0,
+    partLabel: "总论",
+    blurb: "从十诫第十诫“不可贪恋”读两对夫妻隔着玻璃的彼此艳羡：当人心先被那位躺在马槽里、永不撇下我们的主喂饱，爱才不再为了索取。"
+  },
+  "keneng-de-ai-hoseok": {
+    title: "刚才一个人喝的时候，酒苦得很",
+    style: "人物独白",
+    date: "2026-12-24",
+    filmId: "keneng-de-ai",
+    series: "《可能的爱》系列",
+    part: 1,
+    partLabel: "崔浩锡篇",
+    blurb: "被裁焊工崔浩锡的第一人称独白：从屋顶上退潮般的背影、窗外那十根生日蜡烛，到深夜院中石桌上终于回甘的一杯烧酒。"
   }
 };
 
