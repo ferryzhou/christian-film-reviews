@@ -212,6 +212,17 @@ const FILMS = [
     ]
   },
   {
+    id: "keneng-de-ai",
+    title: "可能的爱",
+    titleEn: "Possible Love",
+    year: 2026,
+    director: "李沧东",
+    country: "韩国 / 美国",
+    genre: "剧情",
+    summary: "以十诫第十诫\"不可贪恋\"起题：被裁焊工崔浩锡与妻子安美玉在一场自杀工友的葬礼上，结识了拍摄劳工纪录片的导演李艺智及其身为私募投资人的丈夫韩尚宇。两对隔着阶级峡谷的夫妻在海边别墅的短聚中彼此打量、试探与贪恋，照出人心靠己力去爱时的匮乏与裂痕。",
+    reviews: []
+  },
+  {
     id: "gongyuan-yuannian",
     title: "公元元年",
     titleEn: "Zero A.D.: The Birth of Christ",

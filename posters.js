@@ -99,6 +99,7 @@ const POSTERS = {
 "jinling-shisanqian": "jinling-shisanqian.jpg",
 "jujiao": "jujiao.jpg",
 "kaiwang-chuntian-de-ditie": "kaiwang-chuntian-de-ditie.jpg",
+"keneng-de-ai": "keneng-de-ai.jpg",
 "konglong-dangjia": "konglong-dangjia.jpg",
 "kongzi": "kongzi.jpg",
 "kunchong-zongdongyuan": "kunchong-zongdongyuan.jpg",

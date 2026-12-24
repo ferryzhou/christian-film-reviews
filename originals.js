@@ -172,6 +172,11 @@ const ORIGINALS = {
     title: "你所惧怕的，正是他",
     style: "文学随笔式",
     date: "2026-12-23"
+  },
+  "keneng-de-ai": {
+    title: "我在试着爱他们",
+    style: "文学随笔式",
+    date: "2026-12-24"
   }
 };
 
