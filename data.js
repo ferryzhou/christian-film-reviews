@@ -212,6 +212,39 @@ const FILMS = [
     ]
   },
   {
+    id: "keneng-de-ai",
+    title: "可能的爱",
+    titleEn: "Possible Love",
+    year: 2026,
+    director: "李沧东",
+    country: "韩国 / 美国",
+    genre: "剧情",
+    summary: "以十诫第十诫\"不可贪恋\"起题：被裁焊工崔浩锡与妻子安美玉在一场自杀工友的葬礼上，结识了拍摄劳工纪录片的导演李艺智及其身为私募投资人的丈夫韩尚宇。两对隔着阶级峡谷的夫妻在海边别墅的短聚中彼此打量、试探与贪恋，照出人心靠己力去爱时的匮乏与裂痕。",
+    reviews: []
+  },
+  {
+    id: "gongyuan-yuannian",
+    title: "公元元年",
+    titleEn: "Zero A.D.: The Birth of Christ",
+    year: 2026,
+    director: "亚历杭德罗·蒙特维尔德",
+    country: "美国",
+    genre: "剧情 / 历史",
+    summary: "以马太福音中伯利恒的降生与屠婴之夜为背景，将马利亚与约瑟护子逃往埃及的隐秘救恩，与大希律王及其长子安提帕特在权力与惧怕中的灵魂挣扎并置，叩问人心究竟要侍奉哪一位王。",
+    reviews: []
+  },
+  {
+    id: "huanyinglai-longcanguan",
+    title: "欢迎来龙餐馆",
+    titleEn: "Once Upon a Time in the Middle East",
+    year: 2026,
+    director: "文牧野",
+    country: "中国大陆",
+    genre: "剧情 / 战争",
+    summary: "东北厨师徐福为还债远赴巴格达中餐馆掌勺，却在二〇〇三年伊拉克战火中与经理马俊生、老板扎伊德、美军士兵托尼及战争孤儿赛夫的命运交织在一起，在灶火与硝烟之间守护一碗热饭与二十三个孩子的生路。",
+    reviews: []
+  },
+  {
     id: "beican-shijie-2026",
     title: "悲惨世界",
     titleEn: "Les Misérables",

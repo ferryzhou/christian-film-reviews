@@ -147,7 +147,70 @@ const ORIGINALS = {
   "beican-shijie-2026": {
     title: "只要世间尚有愚昧与痛苦",
     style: "文学随笔式",
-    date: "2026-12-13"
+    date: "2026-12-13",
+    series: "《悲惨世界》（2026）二题",
+    part: 1,
+    partLabel: "苦难与光篇",
+    blurb: "从老年珂赛特的回望读雨果的“愚昧与痛苦”：不低估任何一份照进黑暗的善意，大光已照进死荫之地。"
+  },
+  "beican-shijie-2026-hehao": {
+    title: "贫穷不妨碍一个人当母亲",
+    style: "文学随笔式",
+    date: "2026-12-19",
+    filmId: "beican-shijie-2026",
+    series: "《悲惨世界》（2026）二题",
+    part: 2,
+    partLabel: "关系与和好篇",
+    blurb: "同样出身贫苦的沙威与冉·阿让，为何隔着一条塞纳河的生死？破碎的人与人关系才是最悲惨的事，而基督来叫人与神和好、彼此和好。"
+  },
+  "huanyinglai-longcanguan": {
+    title: "好好吃饭，比啥都强",
+    style: "文学随笔式",
+    date: "2026-12-22"
+  },
+  "gongyuan-yuannian": {
+    title: "你所惧怕的，正是他",
+    style: "文学随笔式",
+    date: "2026-12-23"
+  },
+  "keneng-de-ai": {
+    title: "我在试着爱他们",
+    style: "文学随笔式",
+    date: "2026-12-24",
+    series: "《可能的爱》系列",
+    part: 0,
+    partLabel: "总论",
+    blurb: "从十诫第十诫“不可贪恋”读两对夫妻隔着玻璃的彼此艳羡：当人心先被那位躺在马槽里、永不撇下我们的主喂饱，爱才不再为了索取。"
+  },
+  "keneng-de-ai-hoseok": {
+    title: "刚才一个人喝的时候，酒苦得很",
+    style: "人物独白",
+    date: "2026-12-24",
+    filmId: "keneng-de-ai",
+    series: "《可能的爱》系列",
+    part: 1,
+    partLabel: "崔浩锡篇",
+    blurb: "被裁焊工崔浩锡的第一人称独白：从屋顶上退潮般的背影、窗外那十根生日蜡烛，到深夜院中石桌上终于回甘的一杯烧酒。"
+  },
+  "keneng-de-ai-miok": {
+    title: "好像变成了另一个人",
+    style: "人物独白",
+    date: "2026-12-24",
+    filmId: "keneng-de-ai",
+    series: "《可能的爱》系列",
+    part: 2,
+    partLabel: "安美玉篇",
+    blurb: "安美玉的第一人称独白：从露珠草地上的青苹果、滚进豪车底下的婚戒，到海滩上的彻底清醒与最终没按下去的发送键。"
+  },
+  "keneng-de-ai-reality": {
+    title: "明天还是下雨了",
+    style: "文学随笔式",
+    date: "2026-12-24",
+    filmId: "keneng-de-ai",
+    series: "《可能的爱》系列",
+    part: 3,
+    partLabel: "现实篇",
+    blurb: "银幕之外的十余年雨季：从真实原型崔成国与薛京爱，看现实中的“浩锡们”“美玉们”与“小铁们”，以及那位不折断压伤芦苇的主。"
   }
 };
 
