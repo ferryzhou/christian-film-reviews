@@ -201,6 +201,16 @@ const ORIGINALS = {
     part: 2,
     partLabel: "安美玉篇",
     blurb: "安美玉的第一人称独白：从露珠草地上的青苹果、滚进豪车底下的婚戒，到海滩上的彻底清醒与最终没按下去的发送键。"
+  },
+  "keneng-de-ai-reality": {
+    title: "明天还是下雨了",
+    style: "文学随笔式",
+    date: "2026-12-24",
+    filmId: "keneng-de-ai",
+    series: "《可能的爱》系列",
+    part: 3,
+    partLabel: "现实篇",
+    blurb: "银幕之外的十余年雨季：从真实原型崔成国与薛京爱，看现实中的“浩锡们”“美玉们”与“小铁们”，以及那位不折断压伤芦苇的主。"
   }
 };
 
