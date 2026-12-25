@@ -191,6 +191,16 @@ const ORIGINALS = {
     part: 1,
     partLabel: "崔浩锡篇",
     blurb: "被裁焊工崔浩锡的第一人称独白：从屋顶上退潮般的背影、窗外那十根生日蜡烛，到深夜院中石桌上终于回甘的一杯烧酒。"
+  },
+  "keneng-de-ai-miok": {
+    title: "好像变成了另一个人",
+    style: "人物独白",
+    date: "2026-12-24",
+    filmId: "keneng-de-ai",
+    series: "《可能的爱》系列",
+    part: 2,
+    partLabel: "安美玉篇",
+    blurb: "安美玉的第一人称独白：从露珠草地上的青苹果、滚进豪车底下的婚戒，到海滩上的彻底清醒与最终没按下去的发送键。"
   }
 };
 
